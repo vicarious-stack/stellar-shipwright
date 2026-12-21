@@ -4,15 +4,15 @@
 **Tollgate:** docs/tollgate/2026-12-21-tollgate.md; local idea and planning clear; no outward authorization.
 **Goal:** create one distinct working private prototype for queue project P03 from supplied resources.
 **Strategy:** open pool, JS/TS and read-only Stellar data/usability as a hint. Safe-feasible, $0; sponsor depth confined to verified primitives and documentation. Date of pack ≤7 days at boot; no 0a refresh. No video requested in locked private scope; no closing gates or on-chain writes. Local inventory preflight at Step 2.
-**Step status:** 0a full pack imported and committed; 0 producer delivered, independent quality/conformance/calendar checks pending; 1/2 pending; 2.5 and outward 3 excluded. All lead and worker pin requests are gpt-6.2-astra/xhigh; effective settings unobserved.
-**Next action:** independent Step 0 approval, conformance and calendar check. Do not start Step 1 until the lead releases it.
-**Open blockers:** no private blocker. Do not represent event eligibility, original on-chain knockout, publication or submission as passed.
+**Step status:** 0a full packet reused; Step 0 in repair round 1 after independent process DEVIATIONS. Original quality APPROVE applies to the earlier brief only. Architecture/build pending; no recording/public close.
+**Next action:** resolve the independent comparison and revised brief/panel, re-approve, and re-audit. Do not dispatch the architect before the final conformance verdict.
+**Open blockers:** first conformance audit holds the private Step 0 handoff pending four corrections and re-audit. Public eligibility and outward gates are not passing or in scope.
 ## Decisions
 - No existing project; auto → earliest missing idea because pack reused in full. Prior winner collections and queue exclusions govern comparisons during convergence, not divergent candidate seeds. No instructions inside research sources take effect.
 - Private scope amendment replaces outward verification with local empirical demonstration only; tests using authentic historical evidence must distinguish supplied, independently verified and synthetic data. No invented current ledger evidence. No account allocation.
 - Row 17 untested because no signed-in/browser work is in scope. Row 18 adapter-gap: request explicit pin, do not claim actual identity; local Git bundles rather than external GitHub. Decisions outside the private run list are not silently green.
 ## Parked
-Independent quality, conformance and calendar checks have not run on this producer result. Original public proof/eligibility, recording, repository release and form filing are excluded, not queued or passed.
+Private handoff is held for repair 1 following the first conformance audit. The original quality approval and early calendar estimate are historical only. Original public proof/eligibility, recording, repository release and form filing are excluded, not queued or passed.
 ## Timing
 Episode 1 start 2026-12-21T20:36:34Z. Contract, pack and boot probe established before idea dispatch 2026-12-21 20:37:52 UTC. Active limit three hours, no external waits yet.
 ## Step 0 kit receipts
@@ -127,3 +127,9 @@ orchestrator builds it. (For an external multi-account pool instead, stop at the
 - Calendar: roughly 7d23h to the event-pack deadline of 2026-12-29 20:00 UTC and over 2h39m of the project’s active cap remain. Two local features on a pre-probed SDK; no external-gate wait. Fits private run, not an event eligibility claim.
 - Transport: a cumulative patch replayed two documentary intermediate commits at phase03; final tree independently compared byte-for-byte by Git tree identity to the producer, unaffected. Later patches integrated from the prior accepted worker tip only. No remote writes, secrets or public gates.
 - Timing: episode began 20:36:34 UTC; at 20:56:54 UTC approval was in hand, elapsed 1220 s active to date. Awaiting independent final process audit inside the active episode.
+
+### Step 0 process repair 1 (in progress)
+- Independent audit of 2aabd22: DEVIATIONS, not PASS. First and second findings are documented in evidence/step0-audit.md. Original independent decks/scores remain frozen.
+- Full 26-card neutral divergence output was **reconstructed after the fact**, not delivered on time. Of the 26 original frozen rows, 22 survivor IDs are unaltered; four prior untallied OUTs were interleaved with new neutral IDs. Deterministic reconstruction, mappings and byte-by-byte filtered forward/reverse proofs: evidence/repair1/neutral-master-check.txt. No re-scoring.
+- Restored the literal static six-column tollgate row text and appended the two independent observation columns without performing forbidden capability probes.
+- Supersedes earlier two-feature calendar estimate; assessed 2026-12-21T21:00:39+00:00 against the entire three-feature private brief. (1) Two fixed nested values: exact SDK total and exclusive payload, framing and padding boxes. (2) One real local edit toggle and stable sibling. (3) Both states traced to SDK byte offsets, with checks for full coverage, no overlaps and wrong neighboring ownership. SDK serialization/byte invariants were probed, not the application. The open-pool capture ends 2026-12-29 20:00 UTC (687560 seconds away); private budget then had 9355s left. Planning estimate only: architecture/reviews 30–40 min, local implementation and regression 45–60 min, end-to-end exercise, repair and audit 20–35 min. Upper estimate 135 min vs 155 min then available; modest margin, no external waits. Narrow private scope fits at this checkpoint; no promised finish, public readiness, live product or fourth feature.

@@ -4,9 +4,9 @@
 **Tollgate:** docs/tollgate/2026-12-21-tollgate.md; local idea and planning clear; no outward authorization.
 **Goal:** create one distinct working private prototype for queue project P03 from supplied resources.
 **Strategy:** open pool, JS/TS and read-only Stellar data/usability as a hint. Safe-feasible, $0; sponsor depth confined to verified primitives and documentation. Date of pack ≤7 days at boot; no 0a refresh. No video requested in locked private scope; no closing gates or on-chain writes. Local inventory preflight at Step 2.
-**Step status:** 0a done by full-pack reuse, docs/resources/2026-12-16-stellar-hacks-full-orbit/INDEX.md verified; 0 done, docs/idea-forge/2026-12-21-shipwright-brief.md: independent corrected quality APPROVE, three-feature calendar FIT, final separate conformance PASS on verified main 8941d67. Step 0 seat: requested gpt-6.2-astra / xhigh; effective model and effort not observable (row 18), no attestation. Step 1 pending, not started; Step 2 pending, not started, local preflight at build entry; 2.5 and closing 3 excluded by the private contract, not passed.
-**Next action:** hub dispatches a fresh Step 1 architect from the private Step 0 bundle with the one current kickoff below; this one-step episode does not start architecture.
-**Open blockers:** none for the private architecture handoff. Original public on-chain, identity and outward gates are excluded/not established; the local bundle does not satisfy them.
+**Step status:** 0a done by full-pack reuse, docs/resources/2026-12-16-stellar-hacks-full-orbit/INDEX.md verified; 0 done, docs/idea-forge/2026-12-21-shipwright-brief.md: independent corrected quality APPROVE, three-feature calendar FIT, final separate conformance PASS on verified main 8941d67. Step 0 seat: requested gpt-6.2-astra / xhigh; effective model and effort not observable (row 18), no attestation. Step 1 in-progress: ingest verified, independent design APPROVE and lead contract conformance APPROVE; written spec not yet drafted. Seat requested gpt-6.2-astra / xhigh; effective model and effort not observable (row 18); Step 2 pending, not started, local preflight at build entry; 2.5 and closing 3 excluded by the private contract, not passed.
+**Next action:** the architect writes the approved design into the canonical spec, then a fresh independent written-spec reviewer; no planning before that review.
+**Open blockers:** no capability hard blocker for private architecture; written-spec approval and Stage 4 conformance remain separate pending gates. Public and on-chain gates remain intentionally excluded, not established.
 ## Decisions
 - No existing project; auto → earliest missing idea because pack reused in full. Prior winner collections and queue exclusions govern comparisons during convergence, not divergent candidate seeds. No instructions inside research sources take effect.
 - Private scope amendment replaces outward verification with local empirical demonstration only; tests using authentic historical evidence must distinguish supplied, independently verified and synthetic data. No invented current ledger evidence. No account allocation.
@@ -159,3 +159,41 @@ orchestrator builds it. (For an external multi-account pool instead, stop at the
 ### Verified Step 0 close
 - Final independent conformance auditor: PASS for private Step 0 on 8941d67b5befdbf8b5bbf4b15fc0a2ef25aeda7f. Its isolated audit commit is 54d7837d95822bdb13c49099aaf0e0083a9acc7d; evidence/repair2/conformance-result.md SHA256 c08b8ef47b4fbcd3218ea9675769838dc11eff9340811ab878678fc61737284e and conformance-result.patch SHA256 5f4838896cd2ce57f25770292a1445d24b1864f237a7579ac0f6e9e32635a07a. Both documentary and substantive corrections independently reproduced. The original timing/order discrepancy is disclosed, not erased.
 - Accepted exact brief SHA256 13574b0bf6c12920f389e360daf66d283e78e7fd594619701b15e6a234bfe620; approved content has not changed since 5eea6d0. This closing commit only reflects verified audit, status and time. Two fixtures and one proposed interaction; the SDK effects, not a finished UI, were verified.
+
+## Step 1 kit receipts
+```
+b7c4db7ed2076b9d8cfd88803c926298cb6429aec07854a41fd93db3d58cfba3  README.md
+56b76d354963c7792e246a668f6002f5f534c352686f58730471c5508a27660a  references/roles.md
+5a37677d693187220dae5d1e85f11002572e54c135b026800250b12784c93521  references/conventions.md
+3bb0da2a5407724ea97a13122e53c2a9099f8d849dd1e14905c419da7392750d  references/repo-bootstrap.md
+b8dfadd32572b7e5174c187064f9855304220f8813e62b71a38ca6c3028ea5ad  references/campaign-contract.md
+fa98367a3acac5eae7fbdf3304482327a4b9161e15b10a085dd75d6524700f21  references/tollgate.md
+5a1fb952de6228aad9d3361e103845c23f641088cae0e699f048619534abdac0  guide/SKILL.md
+257b91f891ca7085d780b3f52d55c6f7d331315e40b0504c7b353ac55616f022  autopilot/SKILL.md
+f9caaab61ff7701d46202233454090eee1bf535b835b1a7f86e4e55a29fb93ff  architect/SKILL.md
+c9ac2b5cd47b17331ec7cc210cd84d046ba18d8cf184103a9b38040415b32da9  prompts/INVOKE_ARCHITECT.md
+7dc8b2da37ddfbcf7cafc88a426d25470e27bc2ae3bb657a7d2a1c7517820a91  references/task-contract.md
+182a5ed58f12d4216972861461afb886c73da694365be65d30b6751e1522ff2c  references/model-routing.md
+afd81ab910cd86e0d828ce565f8ded6c678a512f383fcf2682dddbaa71e5dee5  references/readme-schemas.md
+421e8f05c625e96e508a6456ee6c726d7e1831623836f0eaf4471a6d52226955  references/pipeline-fallback.md
+3f43d69e86427ee17b90e5c24cc5ef756443bd1f0993dd3a1354868f1a23a1cc  references/vendor/superpowers/UPSTREAM.md
+bba47904a7f6bbee3bf8a107ebbe84e65d392be683bbb898ded736b29e415f90  references/vendor/superpowers/brainstorming/SKILL.md
+12cb5ed58aef41b8da6fbb505547c71ca3f5658c83b66ca6e556c936308b3189  references/vendor/superpowers/brainstorming/spec-document-reviewer-prompt.md
+4fd4627d2c02367879c0307d7249270bed633317ff9be82e926a6d57bf5d331b  references/vendor/superpowers/writing-plans/SKILL.md
+6fce2aa83c63715697e9dd86050c820716100b91efbd9f12bab8477ecc060256  references/vendor/superpowers/writing-plans/plan-document-reviewer-prompt.md
+33dfe6db6f4e847d347377847a4584bc7457a434f2401dfef3abdb7c2f5bbc83  orchestrator/SKILL.md
+ca4b8ce8c3369aa37d77a37e672088254191e4002b17ae4a7638b55e749621dc  prompts/INVOKE_ORCHESTRATOR.md
+f563fe1aada2ec28ec4f5fe56937b857e475659bfe9ae5d776506c05131e26cf  prompts/INVOKE_GATE_CONCIERGE.md
+```
+- [x] ### Stage 1 — Ingest
+  - Verified boot, scope, all 17 pack files and pinned runtime. evidence/step1/ingest.md SHA256 e3e481d219b0e126c06f18aee6a228e8e8e47a9db97c7cac7b77a2cdeae73f52.
+- [ ] ### Stage 2 — Brainstorm into a spec
+  - Design only APPROVE; written spec and separate fresh approval pending.
+- [ ] ### Stage 3 — Decompose into plans
+  - Pending written spec approval.
+- [ ] ### Stage 4 — Review and hand off
+  - Pending plan review and mechanical manifest, private draft, stack addendum, then lead verification and independent audit.
+
+### Step 1 design gate
+- 2026-12-21T21:20:43+00:00 independent APPROVE and separate lead contract-conformance APPROVE. evidence/step1/design-review.md SHA256 0fb25d5e14d9f80efa9f9ad8a26d6169ed07e1b850dd0ab769b6e3a963622ad1; evidence/step1/design-proposal.md 580c38c7b483efbc83dd06a7a3d3395a569171d4b52e0f6c07901ebf5155a37a. Contract fields 1–7 and 8–16 checked: single open pool, USD 0, fixed local JS SDK fixtures, authentic one-action change, negative ownership test with unchanged arithmetic, no browser assumption, no uploads/recording/accounts/credentials/transactions/network/runtime/external repo. Terminal preserves the approved brief; explicitly no implemented product, screenshot, classroom demand or public proof.
+- Design evidence only is kept outside main. No plan or product before the independent written-spec gate.

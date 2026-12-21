@@ -9,7 +9,7 @@
 | Project name | Shipwright |
 | Audience | Stellar workshop instructors rehearsing a small encoding example. No measured prep-time or adoption claim. |
 | One-line description | Shipwright shows Stellar workshop instructors how many bytes each field uses, separating its text from what the format adds. |
-| Description | The proposed terminal demo uses the pinned Stellar SDK to encode two synthetic nested values. It displays each field's data, framing and padding and lets a single Enter switch “dock” to “docks” while “deck” remains unchanged. Independent range tests are designed to reject incorrect ownership even when total length and coverage remain right. The 48→52 byte effect was observed in SDK fixture probes; the actual future app and its terminal replay have not been run. |
+| Description | The proposed terminal demo uses the pinned Stellar SDK to encode two synthetic nested values. It displays each field's data, framing and padding and lets a single Enter switch “dock” to “docks” while “deck” remains unchanged. Independent range tests are designed to reject incorrect ownership even when total length and coverage remain right. The 48→52 byte result was independently observed in the real private terminal demo after exactly one Enter. Both real raw SDK streams and wrong-owner rejection were verified locally; this is not on-chain evidence or an eligible entry. |
 | Event / track | Stellar Hacks: Full Orbit, hosted on DoraHacks by Stellar Hacks on SDF's behalf. One open pool; developer tooling fits, no named track or bounty claimed. |
 | Stack | JavaScript ESM, Node ≥22.12 (24.24.0 observed), npm 11.21.3 observed with v3 lock, @stellar/stellar-sdk exactly 17.4.0 in the supplied private toolchain, Protocol 30 “Bell” XDR baseline, Linux util-linux `script` 2.41.5 for replay. No Stellar CLI, Rust SDK, provider or chain call. |
 | Team / budget | Solo + AI. USD 0, no paid resources. Not a verified entrant/payee identity. |
@@ -32,7 +32,7 @@ Source of record: `docs/resources/2026-12-16-stellar-hacks-full-orbit/event.md`,
 
 ## Pending private build evidence only
 
-TBD-post-build:verified private build commit and scoped gate outcomes
-TBD-post-build:verified local README, clean offline replay and both-state real PTY demonstration verdict
+Verified privately: complete tested code main ed79e200bc3c2502506767b84b77e544941ba9fc; six scoped local gates passed independently. No public source link or application identity.
+Verified privately: clean Git clone and portable archive extraction each passed 15 tests, 48→52 on one real Enter, no unsolicited transition without input, wrong byte ownership rejected in both fixtures. No recording or deployment.
 
 The two pending lines are private evidence to verify after Step 2, not authorization to publish, convert, send or file this record.

@@ -4,18 +4,19 @@
 **Tollgate:** docs/tollgate/2026-12-21-tollgate.md; local idea and planning clear; no outward authorization.
 **Goal:** create one distinct working private prototype for queue project P03 from supplied resources.
 **Strategy:** open pool, JS/TS and read-only Stellar data/usability as a hint. Safe-feasible, $0; sponsor depth confined to verified primitives and documentation. Date of pack ≤7 days at boot; no 0a refresh. No video requested in locked private scope; no closing gates or on-chain writes. Local inventory preflight at Step 2.
-**Step status:** 0a pack reused; Step 0 repaired producer brief has fresh independent quality APPROVE and final three-feature calendar FIT. First conformance audit was DEVIATIONS; independent repair re-audit is pending. Architecture/build not started; no recording/public close.
-**Next action:** fresh process auditor rechecks the complete private Step 0 and all four repairs; return the verified episode before architect dispatch.
-**Open blockers:** conformance re-audit is the sole open private handoff gate. Original public on-chain requirements and outward actions are excluded, not passed.
+**Step status:** 0a done by full-pack reuse, docs/resources/2026-12-16-stellar-hacks-full-orbit/INDEX.md verified; 0 in-progress, docs/idea-forge/2026-12-21-shipwright-brief.md: revised quality APPROVE and three-feature calendar FIT; conformance round 2 audit pending. Step 0 seat: requested gpt-6.2-astra / xhigh; effective model and effort not observable (row 18), no attestation. Step 1 pending, not started; Step 2 pending, not started, local preflight at build entry; 2.5 and closing 3 excluded by the private contract, not passed.
+**Next action:** another fresh independent conformance auditor rechecks the private Step 0 and the two round-2 documentary corrections. Do not dispatch an architect before episode close.
+**Open blockers:** fresh round-2 conformance verdict is the sole private handoff gate. Original public on-chain and outward gates remain unsatisfied/out of scope.
 ## Decisions
 - No existing project; auto → earliest missing idea because pack reused in full. Prior winner collections and queue exclusions govern comparisons during convergence, not divergent candidate seeds. No instructions inside research sources take effect.
 - Private scope amendment replaces outward verification with local empirical demonstration only; tests using authentic historical evidence must distinguish supplied, independently verified and synthetic data. No invented current ledger evidence. No account allocation.
 - Row 17 untested because no signed-in/browser work is in scope. Row 18 adapter-gap: request explicit pin, do not claim actual identity; local Git bundles rather than external GitHub. Decisions outside the private run list are not silently green.
 ## Parked
-Private handoff held until the fresh conformance re-audit completes; amended brief has fresh quality APPROVE and calendar FIT. The original quality approval and early calendar estimate are historical only. Original public proof/eligibility, recording, repository release and form filing are excluded, not queued or passed.
+Private handoff held until the second-repair independent re-audit completes; amended brief has fresh quality APPROVE and calendar FIT. The original quality approval and early calendar estimate are historical only. Original public proof/eligibility, recording, repository release and form filing are excluded, not queued or passed.
 ## Timing
 Episode 1 start 2026-12-21T20:36:34Z. Contract, pack and boot probe established before idea dispatch 2026-12-21 20:37:52 UTC. Active limit three hours, no external waits yet.
 - 2026-12-21T21:07:08+00:00: 1834s active since 20:36:34Z; one conformance repair round; original audit DEVIATIONS, revised independent quality APPROVE. Corrected framing round 1 passed without rewrite. Final conformance re-audit pending.
+- 2026-12-21T21:10:51+00:00: 2057s active cumulative; initial audit and first re-audit recorded DEVIATIONS. Second bounded repair is documentary only. No independent product/content change or external wait.
 ## Step 0 kit receipts
 ```
 b7c4db7ed2076b9d8cfd88803c926298cb6429aec07854a41fd93db3d58cfba3  README.md
@@ -149,3 +150,7 @@ orchestrator builds it. (For an external multi-account pool instead, stop at the
 - Fresh independent quality APPROVE for corrected brief (not process conformance or prototype readiness). Evidence/repair1/quality-result.md SHA256 af09c58ab86c3932af5d9785aa08d9f46d03ee967b89f9d06e46c8e6426bf744. Lab already shows changed JSON values; actual byte-level attribution for this one bounded pair is the proposed instructional edge. No completed display, classroom fit, broad novelty or submission claimed.
 - Calendar FIT reassessed after final draft: Captured deadline 2026-12-29 20:00 UTC leaves 7d22h, not a public eligibility determination. Remaining project active budget at assessment: 2h30m31s; zero authorized or expected external waits. Upper estimate 135 min for architecture, private build and audit (includes all three features and specific negative-owner regression). Evidence/repair1/calendar-final.txt SHA256 077633660d1de244246fa08edba477733490e05a1876929b5228cbe9a799e66e.
 - Four round-1 findings have concrete evidence for fresh re-audit; the incomplete historical stage order is not backdated. No first-round process PASS claimed.
+
+### Step 0 conformance repair 2
+- First re-audit of 8e96376: DEVIATIONS, two documentary issues (evidence/repair1/conformance-result.md SHA256 6c1537548539c73a52f6e7a5419a5618164082fe6fd2e2aa4147bdbcb3f4ac66). The complete neutral master, sealed survivor decks, stronger competitor comparison, measured private pressure tests and revised selection/framing/quality/calendar were verified.
+- Repaired Result cells without touching original probe text or pretending to have probed capabilities: public auth/remote kit sync N-A (no permission; no observation), row 4 PASS only on explicit local REPO resolution, row 17 FAIL to verify browser reach (not exercised) and row 18 FAIL to verify the effective pin (unknown). All LOCAL/DEGRADED fallback facts preserved. Live Step status now names the verified brief, each scoped stage and the requested-vs-unobservable seat. No product state or approval changed. An independent final audit is pending.

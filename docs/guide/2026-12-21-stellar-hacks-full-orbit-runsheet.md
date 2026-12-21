@@ -62,3 +62,7 @@ cd4b53fac590cd23fcdfb1e93c85c2718d4ad96db170e2cbd8377c799194cbb1  references/web
 - Independent head-to-head: three concrete proposed Innovation edges, no clear loss. Working-product superiority, demand and comparative code quality unknown; no criterion bonus. Offline pressure probes retained the original buildability values for bounded local scopes. Fixed weighted rubric selected Shipwright uniquely (455/500); no time budget or on-chain/submission permission inferred.
 - Main candidate fixture: installed SDK 17.4.0 really emitted 48→52 XDR bytes when an ASCII string of length four became five within a small vector. Exclusive owned ranges reconcile with the total; one payload byte plus three padding bytes. Product code, polished display and a public deliverable are not established. Other candidate pressure-probe limitations and final score evidence remain in private sidecar checkpoint 04.
 - Five producer framing checks complete, cold-reader round 1 pending and separate panel not yet dispatched. No brief or architect handoff yet.
+
+### Step 0 reader checkpoint
+- Fresh cold reader passed round 1: workshop instructor, byte attribution, correct 48→52 after-state and open developer-tooling focus. No cold rewrite.
+- Complete Step 0 draft and sealed panel packet prepared in sidecar checkpoint 05; not canonical. Await four independent criterion objections and blocker flags before finalizing. No architect handoff yet.

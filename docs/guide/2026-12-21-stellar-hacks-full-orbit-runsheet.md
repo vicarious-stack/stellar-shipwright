@@ -4,9 +4,9 @@
 **Tollgate:** docs/tollgate/2026-12-21-tollgate.md; local idea and planning clear; no outward authorization.
 **Goal:** create one distinct working private prototype for queue project P03 from supplied resources.
 **Strategy:** open pool, JS/TS and read-only Stellar data/usability as a hint. Safe-feasible, $0; sponsor depth confined to verified primitives and documentation. Date of pack ≤7 days at boot; no 0a refresh. No video requested in locked private scope; no closing gates or on-chain writes. Local inventory preflight at Step 2.
-**Step status:** 0a done by full-pack reuse, docs/resources/2026-12-16-stellar-hacks-full-orbit/INDEX.md verified; 0 done, docs/idea-forge/2026-12-21-shipwright-brief.md: independent corrected quality APPROVE, three-feature calendar FIT, final separate conformance PASS on verified main 8941d67. Step 0 seat: requested gpt-6.2-astra / xhigh; effective model and effort not observable (row 18), no attestation. Step 1 in-progress: ingest verified, independent design APPROVE and lead contract conformance APPROVE; written spec not yet drafted. Seat requested gpt-6.2-astra / xhigh; effective model and effort not observable (row 18); Step 2 pending, not started, local preflight at build entry; 2.5 and closing 3 excluded by the private contract, not passed.
-**Next action:** the architect writes the approved design into the canonical spec, then a fresh independent written-spec reviewer; no planning before that review.
-**Open blockers:** no capability hard blocker for private architecture; written-spec approval and Stage 4 conformance remain separate pending gates. Public and on-chain gates remain intentionally excluded, not established.
+**Step status:** 0a done by full-pack reuse, docs/resources/2026-12-16-stellar-hacks-full-orbit/INDEX.md verified; 0 done, docs/idea-forge/2026-12-21-shipwright-brief.md: independent corrected quality APPROVE, three-feature calendar FIT, final separate conformance PASS on verified main 8941d67. Step 0 seat: requested gpt-6.2-astra / xhigh; effective model and effort not observable (row 18), no attestation. Step 1 in-progress: ingest verified, independent design APPROVE and lead contract conformance APPROVE; written spec docs/superpowers/specs/2026-12-21-shipwright-design.md passed a fresh independent review. Seat requested gpt-6.2-astra / xhigh; effective model and effort not observable (row 18); Step 2 pending, not started, local preflight at build entry; 2.5 and closing 3 excluded by the private contract, not passed.
+**Next action:** the architect prepares the executor-ready plan from the independently approved written spec. Fresh plan-document review precedes manifest generation.
+**Open blockers:** plan and Stage 4 independent validation remain pending. No private runtime capability gap identified for the approved scope. Public and chain gates remain excluded.
 ## Decisions
 - No existing project; auto → earliest missing idea because pack reused in full. Prior winner collections and queue exclusions govern comparisons during convergence, not divergent candidate seeds. No instructions inside research sources take effect.
 - Private scope amendment replaces outward verification with local empirical demonstration only; tests using authentic historical evidence must distinguish supplied, independently verified and synthetic data. No invented current ledger evidence. No account allocation.
@@ -187,13 +187,16 @@ f563fe1aada2ec28ec4f5fe56937b857e475659bfe9ae5d776506c05131e26cf  prompts/INVOKE
 ```
 - [x] ### Stage 1 — Ingest
   - Verified boot, scope, all 17 pack files and pinned runtime. evidence/step1/ingest.md SHA256 e3e481d219b0e126c06f18aee6a228e8e8e47a9db97c7cac7b77a2cdeae73f52.
-- [ ] ### Stage 2 — Brainstorm into a spec
-  - Design only APPROVE; written spec and separate fresh approval pending.
+- [x] ### Stage 2 — Brainstorm into a spec
+  - Design APPROVE first, then docs/superpowers/specs/2026-12-21-shipwright-design.md written, self-reviewed and separately independently approved.
 - [ ] ### Stage 3 — Decompose into plans
-  - Pending written spec approval.
+  - Approved written spec permits plan preparation only; no product.
 - [ ] ### Stage 4 — Review and hand off
   - Pending plan review and mechanical manifest, private draft, stack addendum, then lead verification and independent audit.
 
 ### Step 1 design gate
 - 2026-12-21T21:20:43+00:00 independent APPROVE and separate lead contract-conformance APPROVE. evidence/step1/design-review.md SHA256 0fb25d5e14d9f80efa9f9ad8a26d6169ed07e1b850dd0ab769b6e3a963622ad1; evidence/step1/design-proposal.md 580c38c7b483efbc83dd06a7a3d3395a569171d4b52e0f6c07901ebf5155a37a. Contract fields 1–7 and 8–16 checked: single open pool, USD 0, fixed local JS SDK fixtures, authentic one-action change, negative ownership test with unchanged arithmetic, no browser assumption, no uploads/recording/accounts/credentials/transactions/network/runtime/external repo. Terminal preserves the approved brief; explicitly no implemented product, screenshot, classroom demand or public proof.
 - Design evidence only is kept outside main. No plan or product before the independent written-spec gate.
+
+### Step 1 written-spec gate
+- 2026-12-21T21:24:13+00:00 independent reviewer returned Status: Approved and RESULT: APPROVE applying the original spec review prompt; evidence/step1/written-spec-review.md SHA256 ee722baea2f26d7889a45cf2824ea7c480f65e6e13a9ffa5e5fe9b202638fc87. Canonical reviewed base ca5b34541cb34abc523afd605a9b349c8a0922bd. Exact written spec SHA256 99dd6bdcae2372d4e0875dd9db6feb624f2123ff70c100712f78b4599af6ad56. The lead confirmed the three authentic local features, static fixture scope and explicit out-of-scope terms; supplied PTY and SDK probes are ingredients, not a product demonstration. The two advisory test refinements inform planning without changing the signed design. No change to recorded approvals, source proofs or contract.

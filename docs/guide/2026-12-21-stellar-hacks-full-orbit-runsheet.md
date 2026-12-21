@@ -5,8 +5,8 @@
 **Goal:** create one distinct working private prototype for queue project P03 from supplied resources.
 **Strategy:** open pool, JS/TS and read-only Stellar data/usability as a hint. Safe-feasible, $0; sponsor depth confined to verified primitives and documentation. Date of pack ≤7 days at boot; no 0a refresh. No video requested in locked private scope; no closing gates or on-chain writes. Local inventory preflight at Step 2.
 **Step status:** 0a done by full-pack reuse, docs/resources/2026-12-16-stellar-hacks-full-orbit/INDEX.md verified; 0 done, docs/idea-forge/2026-12-21-shipwright-brief.md: independent corrected quality APPROVE, three-feature calendar FIT, final separate conformance PASS on verified main 8941d67. Step 0 seat: requested gpt-6.2-astra / xhigh; effective model and effort not observable (row 18), no attestation. Step 1 done: ingest verified, independent design APPROVE and lead contract conformance APPROVE; written spec docs/superpowers/specs/2026-12-21-shipwright-design.md passed fresh independent review; docs/superpowers/plans/2026-12-21-shipwright.md approved after two plan revisions; manifest.json and private form/stack validated, conformance PASS on verified 7d557f0. Seat requested gpt-6.2-astra / xhigh; effective model and effort not observable (row 18); Step 2 in-progress, 6/6, private native autonomous; final product, clean git clone and portable extraction gates passed locally; conformance pending; docs/superpowers/manifest.json verified and local inventory/stack preflight clear; requested gpt-6.2-astra/xhigh; effective model and effort not observable (row 18); 2.5 and closing 3 excluded by the private contract, not passed.
-**Next action:** a fresh independent process auditor verifies the complete Step 2 and build episode against kit. Release the private archive and verified bundle to hub only after PASS.
-**Open blockers:** final Step 2 conformance audit is the sole open private gate. All six local scoped build gates and clean redistributable offline verification passed. All outward operations remain excluded.
+**Next action:** fresh independent build-episode re-auditor verifies the two record-only corrections and the unchanged full private result. No final outcome before PASS.
+**Open blockers:** final independent Step 2 conformance re-audit. Six scoped local build gates and clean offline verification already passed; original outward operations remain excluded.
 ## Decisions
 - No existing project; auto → earliest missing idea because pack reused in full. Prior winner collections and queue exclusions govern comparisons during convergence, not divergent candidate seeds. No instructions inside research sources take effect.
 - Private scope amendment replaces outward verification with local empirical demonstration only; tests using authentic historical evidence must distinguish supplied, independently verified and synthetic data. No invented current ledger evidence. No account allocation.
@@ -218,6 +218,7 @@ f563fe1aada2ec28ec4f5fe56937b857e475659bfe9ae5d776506c05131e26cf  prompts/INVOKE
 - Final independent process PASS for private Step 1 on 7d557f0cb5b2a197bfba87c6ee240c9dab65ae7e; audit proof commit 17385e304ac62c581cc0d6580a0af19601582915, evidence/step1/conformance-recheck.md SHA256 a3cf5522d19029ccbedcdc543970bc2ad5a53ec33f563f8da8c2976dd3341a15, patch bdd7ebd8716cf8abe4b1a3eb6b2bdac5c91646ff57e1757a6f7fe6b083785b43. Corrected native Step 2 kickoff SHA256 4ad009306651877883baedc390b4bae3024e127ea40b6b7fd8d1e70105775033; exact same stock text with the four private substitutions and complete locked wrapper. No product, outward status or runtime routing attested.
 - Reviewed specs/plans/manifest/draft and tollgate are unchanged in the close commit. Final clean private Git bundle is the authority; Step 2 first re-probes inventory and stack, then executes only the six reviewed tasks.
 
+- 2026-12-21T22:03:28+00:00: 880s Episode 3 active, 5133s cumulative; one evidence-only Step 2 conformance correction, no task retry. Initial independent product/portable PASS is not a process PASS.
 ## Step 2 kit receipts
 ```
 b7c4db7ed2076b9d8cfd88803c926298cb6429aec07854a41fd93db3d58cfba3  README.md
@@ -241,15 +242,24 @@ f563fe1aada2ec28ec4f5fe56937b857e475659bfe9ae5d776506c05131e26cf  prompts/INVOKE
 afd81ab910cd86e0d828ce565f8ded6c678a512f383fcf2682dddbaa71e5dee5  references/readme-schemas.md
 2d6b2e55134a9c8dd7a0c06597831635afdf1e7fb9930e3da9930e8d7121c090  references/faucets/README.md
 ```
-- ## What this is
-- ## Boot (before any task)
-- ## The build loop
-- ## When a task fails (you are the mastermind now)
-- ## Mid-build regeneration
-- ## When the build is green (the hand-off you owe the user)
-- ## Parallelism (optional)
-- ## What you do NOT need in this mode
-- ## Boundaries
+- [x] ## What this is
+  - APPLIED: native orchestrator uses reviewed private local main, does no product edits, worker executes only one task; exact kickoff evidence/step2/dispatch-verbatim.md. Orchestrator lines 16–38.
+- [x] ## Boot (before any task)
+  - PASS: cloned and verified accepted bundle before reading canonical spec/plan/manifest; ran all 8 toolkit checks plus rows 9 and 18, preflight ledger found zero external actions. Boot commit ff65e54; evidence/step2/stack-boot.log and boot-plan-check.log. Orchestrator lines 39–82.
+- [x] ## The build loop
+  - PASS: six exact isolated one-shot executor results, lead independently red/green, compared and scoped every file, committed exact plan subjects. evidence/step2/executor-event-receipts.md, task-proofs.json and six clean checkpoint bundles. Orchestrator lines 83–132.
+- [x] ## When a task fails (you are the mastermind now)
+  - CONDITIONAL, NOT TRIGGERED: no green implementation gate failed, and no retry or escalation of failed tasks. All expected TDD REDs were pre-implementation. The auditor’s temporary wrapper configuration repair was not a task gate. Orchestrator lines 134–156; evidence/step2/task-proofs.json and initial audit.
+- [x] ## Mid-build regeneration
+  - CONDITIONAL, NOT TRIGGERED: unchanged approved spec/plan/manifest and no plan bug during implementation. Earlier final two plan corrections were pre-build. Orchestrator lines 158–163; compare the accepted b582b7b and complete code main.
+- [x] ## When the build is green (the hand-off you owe the user)
+  - PASS product only, final process verdict pending: complete clean clone and clean portable extraction both pass 15/15, real PTY normal-entry and matched no-input/timer negatives, separate raw SDK check. Local bundle and transfer replace push; recording/closing 3 excluded by private contract fields 7–15. Orchestrator lines 165–180, guide 218–222; evidence/step2/transfer/{full-final-clone,final-transfer-replay}.log.
+- [x] ## Parallelism (optional)
+  - OPTIONAL, NOT USED: quota allowed 3 but DAG exposed only one independent ready task at each cut; serial deployments are not tasks in this plan. Orchestrator lines 182–188; manifest and six frozen packet bases.
+- [x] ## What you do NOT need in this mode
+  - CONDITIONAL OUT: native mode, not a separate kernel or multi-account pool, and no Claude variants in this Codex workflow. No external scheduling, deploy or recording. Orchestrator lines 190–199; exact kickoff and stack boot log.
+- [x] ## Boundaries
+  - APPLIED: no forbidden/outward action, wallet, signing, deploy, credential, public push, recording or source outside scope; only secure local artifact handoff under locked contract. Orchestrator lines 201–211, private gate ledger and verified archive allowlist.
 
 ### Step 2 boot and preflight
 - 2026-12-21T21:49:46+00:00 · Clean accepted architecture, DAG and scope verified. Fresh exact stack probes including static rows 9 and 18, generic PTY, exact local cache integrity: evidence/step2/stack-boot.log. Distinguish fallback request from independently observed model/effort (unknown). Local gate ledger docs/gates/2026-12-21-gate-ledger.md covers declared + implicit gates; zero actionable outward or secret gates. No production command yet. Autopilot private kickoff: evidence/step2/dispatch-verbatim.md.
@@ -276,3 +286,7 @@ afd81ab910cd86e0d828ce565f8ded6c678a512f383fcf2682dddbaa71e5dee5  references/rea
 - 2026-12-21T21:59:04+00:00: 616s active in Episode 3, 4869s cumulative. No external or quota wait. All six task commits exact and each worker/lead pair has actual red and green evidence; no build task retries. Native progress reflects exact commit subjects, keeping the architect’s original manifest as immutable source. Per-task receipts: evidence/step2/task-proofs.json SHA256 e635a6ffe9a8798b3cc2720bf8065109a9faa6418446d8acc5be74197957ce07.
 - Fresh complete private Git clone verified offline restore and 15/15 tests. Ordinary real PTY stayed unchanged without Enter, and a fresh input trial changed 48→52 with +1 payload, +3 zero padding, and the same visible sibling. Independent raw SDK check localized the wrong owner at [11,12) even when length/coverage/category totals were unaltered; both fixtures pass genuine ownership. evidence/step2/transfer/full-final-clone.log SHA256 9bc13ffbf9f5bc4253818d45e3e2b949c6a80945c28f7f9c0a44c0f3bdb3a48a.
 - Portable private handoff: Shipwright-private-offline.tar.gz SHA256 a5455ee8d70423f3af33e040690e0b512949b198c7040989d17f2257e385df9e (8999254 bytes), tracked product paths plus quickstart and exactly 41 lock-pinned public package blobs; no npm logs/index/config, repo history, credential, installed node_modules or recording. Verified SHA256SUMS, fresh extraction, package-only dependency restoration, all 15 tests and separate actual PTY and raw-SDK control: evidence/step2/transfer/final-transfer-replay.log SHA256 1596fde1c6dadf06c5205ece39bdc5cdbcec3a6d1a056dec8fa0113c4e224296. Not a public release, eligibility or deployment.
+
+### Step 2 conformance repair 1
+- Initial Step 2 and build-episode process DEVIATIONS on f210b91 limited to heading receipts and originating return provenance. Product replay was PASS in independent fresh portable extraction with networking denied; all 15 tests and second same-total wrong owner extra case passed. Original independent report SHA256 455fefd28ee6ab8111960a98cea86345354b497d3f1a0651556dda69449bf31f.
+- Added exact heading-by-heading disposition and independent references; captured later verbatim transcriptions of all six actual one-shot executor DONE/FILES/GATE blocks from the originating collaboration events, with their exact associated packet paths, bases and requested routing. SHA256 bac88044786ab5f21bc42d2bf80385f1846e756a57b1cd0e0bfc248d2e4ed4b2. No original timestamp or actor invented, no backdating. Auditor gets originating context for direct confirmation; all product/gate/spec/plan/manifest bytes unchanged.

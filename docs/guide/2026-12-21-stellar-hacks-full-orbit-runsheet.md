@@ -120,3 +120,10 @@ give exactly one gate command per task. Hand off at the reviewed plan + manifest
 omit the manifest only when the build has no deploy/key/fund tasks) and the
 orchestrator builds it. (For an external multi-account pool instead, stop at the manifest for a kernel.)
 ```
+
+### Independent quality approval and lead baton verification
+- APPROVE (private idea only), 2026-12-21 20:56:54 UTC. Independent reviewer cloned original candidate `067e57b`, reran byte attribution and both judges’ arithmetic, verified framing and feasibility; interaction, adoption and public eligibility remain unverified. Sidecar `evidence/idea-quality.md` SHA-256 aa6db2ec7370a2db4e2fb775e54563d9420116ad4de699e6651138d2a469b1b5.
+- Lead cloned candidate, checked fsck, brief fields, returned architect block, real time target and SDK proof. Separate rerun verified 48→52 bytes and sibling [12,24). Independent conformance verdict remains pending, not presumed.
+- Calendar: roughly 7d23h to the event-pack deadline of 2026-12-29 20:00 UTC and over 2h39m of the project’s active cap remain. Two local features on a pre-probed SDK; no external-gate wait. Fits private run, not an event eligibility claim.
+- Transport: a cumulative patch replayed two documentary intermediate commits at phase03; final tree independently compared byte-for-byte by Git tree identity to the producer, unaffected. Later patches integrated from the prior accepted worker tip only. No remote writes, secrets or public gates.
+- Timing: episode began 20:36:34 UTC; at 20:56:54 UTC approval was in hand, elapsed 1220 s active to date. Awaiting independent final process audit inside the active episode.

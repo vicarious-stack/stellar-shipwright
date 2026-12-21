@@ -1,0 +1,218 @@
+{
+  "project": "shipwright",
+  "spec": "docs/superpowers/specs/2026-12-21-shipwright-design.md",
+  "subsystems": [
+    "shipwright"
+  ],
+  "tasks": [
+    {
+      "id": "shipwright:1",
+      "subsystem": "shipwright",
+      "title": "Lock and restore the offline toolchain",
+      "plan": "docs/superpowers/plans/2026-12-21-shipwright.md",
+      "depends_on": [],
+      "effort": "low",
+      "model_tier": "fast",
+      "files": {
+        "create": [
+          "package.json",
+          "package-lock.json",
+          "scripts/restore-sdk.sh"
+        ],
+        "modify": [],
+        "test": [
+          "test/bootstrap.test.mjs"
+        ]
+      },
+      "provides": [
+        "sh scripts/restore-sdk.sh -> installed SDK 17.4.0"
+      ],
+      "requires": [],
+      "gate": {
+        "run": "sh scripts/restore-sdk.sh && node --test test/bootstrap.test.mjs && printf 'PASS\\n'",
+        "expect": "PASS"
+      },
+      "commit": "chore: lock and restore Shipwright SDK offline",
+      "human_gate": false,
+      "status": "pending"
+    },
+    {
+      "id": "shipwright:2",
+      "subsystem": "shipwright",
+      "title": "Encode only the two workshop fixtures",
+      "plan": "docs/superpowers/plans/2026-12-21-shipwright.md",
+      "depends_on": [
+        "shipwright:1"
+      ],
+      "effort": "medium",
+      "files": {
+        "create": [
+          "src/fixtures.mjs"
+        ],
+        "modify": [],
+        "test": [
+          "test/fixtures.test.mjs"
+        ]
+      },
+      "provides": [
+        "encodeFixture(state: 'dock' | 'docks') -> Buffer"
+      ],
+      "requires": [
+        "sh scripts/restore-sdk.sh -> installed SDK 17.4.0"
+      ],
+      "gate": {
+        "run": "sh scripts/restore-sdk.sh && node --test test/fixtures.test.mjs && printf 'PASS\\n'",
+        "expect": "PASS"
+      },
+      "commit": "feat: encode and verify two fixed Stellar fixtures",
+      "human_gate": false,
+      "status": "pending"
+    },
+    {
+      "id": "shipwright:3",
+      "subsystem": "shipwright",
+      "title": "Account for the fixed byte ranges and enforce ownership",
+      "plan": "docs/superpowers/plans/2026-12-21-shipwright.md",
+      "depends_on": [
+        "shipwright:1",
+        "shipwright:2"
+      ],
+      "effort": "high",
+      "files": {
+        "create": [
+          "src/ledger.mjs"
+        ],
+        "modify": [],
+        "test": [
+          "test/ledger.test.mjs"
+        ]
+      },
+      "provides": [
+        "inspectFixture(state: 'dock' | 'docks') -> Model",
+        "type Model = { state, bytes: Buffer, rows: Row[], boxes: Box[] }",
+        "type Row = { owner: string, role: string, kind: 'framing' | 'data' | 'padding', start: number, end: number }",
+        "type Box = { owner: string, start: number, end: number }",
+        "verifyOwnership(state: 'dock' | 'docks', size: number, rows: Row[]) -> void"
+      ],
+      "requires": [
+        "sh scripts/restore-sdk.sh -> installed SDK 17.4.0",
+        "encodeFixture(state: 'dock' | 'docks') -> Buffer"
+      ],
+      "gate": {
+        "run": "sh scripts/restore-sdk.sh && node --test test/fixtures.test.mjs test/ledger.test.mjs && printf 'PASS\\n'",
+        "expect": "PASS"
+      },
+      "commit": "feat: verify exclusive scoped byte ownership",
+      "human_gate": false,
+      "status": "pending"
+    },
+    {
+      "id": "shipwright:4",
+      "subsystem": "shipwright",
+      "title": "Format the validated model as four nested field boxes",
+      "plan": "docs/superpowers/plans/2026-12-21-shipwright.md",
+      "depends_on": [
+        "shipwright:1",
+        "shipwright:3"
+      ],
+      "effort": "medium",
+      "files": {
+        "create": [
+          "src/frame.mjs"
+        ],
+        "modify": [],
+        "test": [
+          "test/frame.test.mjs"
+        ]
+      },
+      "provides": [
+        "renderFrame(model: Model) -> string"
+      ],
+      "requires": [
+        "sh scripts/restore-sdk.sh -> installed SDK 17.4.0",
+        "inspectFixture(state: 'dock' | 'docks') -> Model",
+        "type Model = { state, bytes: Buffer, rows: Row[], boxes: Box[] }",
+        "type Row = { owner: string, role: string, kind: 'framing' | 'data' | 'padding', start: number, end: number }",
+        "type Box = { owner: string, start: number, end: number }"
+      ],
+      "gate": {
+        "run": "sh scripts/restore-sdk.sh && node --test test/frame.test.mjs && printf 'PASS\\n'",
+        "expect": "PASS"
+      },
+      "commit": "feat: render nested field boxes and the added bytes",
+      "human_gate": false,
+      "status": "pending"
+    },
+    {
+      "id": "shipwright:5",
+      "subsystem": "shipwright",
+      "title": "Exercise one real switch through the normal terminal entry",
+      "plan": "docs/superpowers/plans/2026-12-21-shipwright.md",
+      "depends_on": [
+        "shipwright:1",
+        "shipwright:3",
+        "shipwright:4"
+      ],
+      "effort": "high",
+      "files": {
+        "create": [
+          "src/cli.mjs"
+        ],
+        "modify": [],
+        "test": [
+          "test/terminal.test.mjs"
+        ]
+      },
+      "provides": [
+        "node src/cli.mjs -> interactive terminal demo",
+        "node --test -> full local verification"
+      ],
+      "requires": [
+        "sh scripts/restore-sdk.sh -> installed SDK 17.4.0",
+        "inspectFixture(state: 'dock' | 'docks') -> Model",
+        "type Model = { state, bytes: Buffer, rows: Row[], boxes: Box[] }",
+        "renderFrame(model: Model) -> string"
+      ],
+      "gate": {
+        "run": "sh scripts/restore-sdk.sh && node --test && printf 'PASS\\n'",
+        "expect": "PASS"
+      },
+      "commit": "feat: verify the one-Enter Shipwright demo in a real PTY",
+      "human_gate": false,
+      "status": "pending"
+    },
+    {
+      "id": "shipwright:6",
+      "subsystem": "shipwright",
+      "title": "Document the reproducible private demo",
+      "plan": "docs/superpowers/plans/2026-12-21-shipwright.md",
+      "depends_on": [
+        "shipwright:1",
+        "shipwright:5"
+      ],
+      "effort": "medium",
+      "files": {
+        "create": [],
+        "modify": [
+          "README.md"
+        ],
+        "test": []
+      },
+      "provides": [
+        "README.md -> R3-cli-tool v1 + event-overlay"
+      ],
+      "requires": [
+        "sh scripts/restore-sdk.sh -> installed SDK 17.4.0",
+        "node src/cli.mjs -> interactive terminal demo",
+        "node --test -> full local verification"
+      ],
+      "gate": {
+        "run": "node -e 'const a=require(\"node:assert/strict\");const l=require(\"node:fs\").readFileSync(\"README.md\",\"utf8\").split(/\\r?\\n/);const w=[\"# Shipwright\",\"## Demo\",\"## What it does\",\"## Quickstart\",\"## Built at Stellar Hacks: Full Orbit\",\"## Install\",\"## Usage\",\"## Commands / API reference\",\"## How it works\",\"## How to run\",\"## License\"];const f=String.fromCharCode(96).repeat(3);let inFence=false;const got=l.filter(s=>{if(s.startsWith(f)){inFence=!inFence;return false}return !inFence&&/^#{1,2} /.test(s)});a.equal(inFence,false);a.equal(l[0],\"<!-- readme-schema: R3-cli-tool v1 + event-overlay -->\");a.deepEqual(got,w);const how=l.slice(l.indexOf(\"## How to run\")+1,l.indexOf(\"## License\")).join(\"\\n\");for(const text of [\"sh scripts/restore-sdk.sh && node src/cli.mjs\",\"toolchain/npm-cache\",\"SHIPWRIGHT_NPM_CACHE=\",\"No other environment variables or secrets are needed.\"])a.ok(how.includes(text),\"How to run missing: \"+text);console.log(\"PASS\")'",
+        "expect": "PASS"
+      },
+      "commit": "docs: document Shipwright local demo and its verification",
+      "human_gate": false,
+      "status": "pending"
+    }
+  ]
+}

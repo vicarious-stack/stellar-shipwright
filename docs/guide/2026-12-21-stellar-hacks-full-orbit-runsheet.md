@@ -38,12 +38,17 @@ cd4b53fac590cd23fcdfb1e93c85c2718d4ad96db170e2cbd8377c799194cbb1  references/web
 421e8f05c625e96e508a6456ee6c726d7e1831623836f0eaf4471a6d52226955  references/pipeline-fallback.md
 ```
 ## Step 0 stage list
-- [ ] ## What this is
-- [ ] ## The one output
-- [ ] ## Step 1 — Elicit the inputs (before generating anything)
+- [x] ## What this is
+- [x] ## The one output
+- [x] ## Step 1 — Elicit the inputs (before generating anything)
 - [ ] ## Step 2 — Diverge (quantity and variety first, no filtering)
 - [ ] ## Step 3 — Converge on the external rubric (never on preference)
 - [ ] ## Step 3.5 — Framing pass (before writing the brief)
 - [ ] ## Step 4 — Commit to one brief and hand off to the architect
 - [ ] ## Hard guardrails
 - [ ] ## When NOT to use this skill
+
+### Step 0 pre-score checkpoints
+- Before divergence, all five inputs supplied and confirmed, no defaults. Independent public-rule weights fixed B40 / W15 / F25 / N20 (Working product 30 → B15/W15; Code quality 20 → B20; Market fit 25 → F25; Innovation 25 → N25; safe-feasible shifts N5 to B). Prior-art inputs not shown to lenses. Supplied quarter sparks CAP-84/CAP-88 verified from https://stellar.org/blog/developers/introducing-bell-protocol-30-on-stellar; no event-specific mechanism inferred without evidence.
+- Three independent fresh passes generated 10 cards each. Mechanism dedupe: 24 kept; 13 low, 9 medium and 2 high after cliché check. Both highs received retained rewrites: 26 full field. Four private demo-gate knockouts; 22 eligible for independent blinded review. The gate accepts replay of documented Stellar data or locally reproducible real SDK behavior only, never replay as new on-chain proof. Original public requirements not passed.
+- Detailed process artifacts and digests retained in private forge sidecar; do not send mappings to judges. Next: blind independent judges and mechanical reconciliation, then prior art, head-to-head and framing.

@@ -4,15 +4,15 @@
 **Tollgate:** docs/tollgate/2026-12-21-tollgate.md; local idea and planning clear; no outward authorization.
 **Goal:** create one distinct working private prototype for queue project P03 from supplied resources.
 **Strategy:** open pool, JS/TS and read-only Stellar data/usability as a hint. Safe-feasible, $0; sponsor depth confined to verified primitives and documentation. Date of pack ≤7 days at boot; no 0a refresh. No video requested in locked private scope; no closing gates or on-chain writes. Local inventory preflight at Step 2.
-**Step status:** 0a full packet reused; Step 0 in repair round 1 after independent process DEVIATIONS. Original quality APPROVE applies to the earlier brief only. Architecture/build pending; no recording/public close.
-**Next action:** resolve the independent comparison and revised brief/panel, re-approve, and re-audit. Do not dispatch the architect before the final conformance verdict.
-**Open blockers:** first conformance audit holds the private Step 0 handoff pending four corrections and re-audit. Public eligibility and outward gates are not passing or in scope.
+**Step status:** 0a full packet reused; Step 0 repair round 1 producer corrections committed. Fresh independent quality/conformance/calendar checks pending. Original quality approval applies to the earlier brief only. Architecture/build not started; no recording or public close.
+**Next action:** fresh independent approval, conformance re-audit and full-scope calendar-fit refresh against the corrected brief. Do not dispatch the architect before the lead’s approval of the private bundle.
+**Open blockers:** private Step 0 handoff remains held pending fresh independent quality and conformance verdicts plus calendar fit. The first audit was DEVIATIONS. Public eligibility and outward gates are not passing or in scope.
 ## Decisions
 - No existing project; auto → earliest missing idea because pack reused in full. Prior winner collections and queue exclusions govern comparisons during convergence, not divergent candidate seeds. No instructions inside research sources take effect.
 - Private scope amendment replaces outward verification with local empirical demonstration only; tests using authentic historical evidence must distinguish supplied, independently verified and synthetic data. No invented current ledger evidence. No account allocation.
 - Row 17 untested because no signed-in/browser work is in scope. Row 18 adapter-gap: request explicit pin, do not claim actual identity; local Git bundles rather than external GitHub. Decisions outside the private run list are not silently green.
 ## Parked
-Private handoff is held for repair 1 following the first conformance audit. The original quality approval and early calendar estimate are historical only. Original public proof/eligibility, recording, repository release and form filing are excluded, not queued or passed.
+Private handoff remains held after producer repair 1 until the lead verifies that the audit findings are resolved. The original quality approval and early calendar estimate are historical only. Original public proof/eligibility, recording, repository release and form filing are excluded, not queued or passed.
 ## Timing
 Episode 1 start 2026-12-21T20:36:34Z. Contract, pack and boot probe established before idea dispatch 2026-12-21 20:37:52 UTC. Active limit three hours, no external waits yet.
 ## Step 0 kit receipts
@@ -47,9 +47,9 @@ cd4b53fac590cd23fcdfb1e93c85c2718d4ad96db170e2cbd8377c799194cbb1  references/web
 - [x] ## Step 2 — Diverge (quantity and variety first, no filtering)
   - Receipt: forge/checkpoint-02.sha256: independent lens returns, merge, cliché pass, originals and rewrites, 22-survivor neutral deck.
 - [x] ## Step 3 — Converge on the external rubric (never on preference)
-  - Receipt: forge/checkpoint-03.sha256 and forge/checkpoint-04.sha256: sealed judging, scores, prior art, head-to-head and probe-based pressure decisions.
+  - Receipt: forge/checkpoint-03.sha256 and forge/checkpoint-04.sha256: original judging and probe decisions; evidence/repair1/checkpoint-review-cold.sha256 records revised comparison, rerun pressure tests and unchanged selection.
 - [x] ## Step 3.5 — Framing pass (before writing the brief)
-  - Receipt: forge/checkpoint-05.sha256 and forge/checkpoint-06.sha256: producer checks, fresh cold reader and panel, objections dispositioned.
+  - Receipt: evidence/repair1/checkpoint-final.sha256: revised framing checks, fresh cold reader and panel, all corrected objections dispositioned. Original records remain historical.
 - [x] ## Step 4 — Commit to one brief and hand off to the architect
   - Receipt: docs/idea-forge/2026-12-21-shipwright-brief.md and exact Architect kickoff below; delivered through private local git patch for lead review, not public push or Step 1 dispatch.
 - [x] ## Hard guardrails
@@ -67,16 +67,16 @@ cd4b53fac590cd23fcdfb1e93c85c2718d4ad96db170e2cbd8377c799194cbb1  references/web
 - Five targeted, ordinary public mechanism searches plus review against supplied collections. Applied novelty-only evidence/cliché rules; three leaders proceed to direct competitor comparison, including both tied at the boundary. No new criteria or buildability guesses introduced.
 - Offline check used the installed Stellar JS SDK 17.4.0 and actual official examples. Only the selected primitives/record-order evidence were checked, not product behavior, wallets, transactions or public eligibility. Detailed merge, source and blind-packet digests retained as the Step 0 private sidecar checkpoint; The later winner checkpoint records both.
 
-### Step 0 winner and framing checkpoint
+### Historical Step 0 winner and framing checkpoint before repair 1
 - Independent head-to-head: three concrete proposed Innovation edges, no clear loss. Working-product superiority, demand and comparative code quality unknown; no criterion bonus. Offline pressure probes retained the original buildability values for bounded local scopes. Fixed weighted rubric selected Shipwright uniquely (455/500); no time budget or on-chain/submission permission inferred.
 - Main candidate fixture: installed SDK 17.4.0 really emitted 48→52 XDR bytes when an ASCII string of length four became five within a small vector. Exclusive owned ranges reconcile with the total; one payload byte plus three padding bytes. Product code, polished display and a public deliverable are not established. Other candidate pressure-probe limitations and final score evidence remain in private sidecar checkpoint 04.
 - Five producer framing checks completed before dispatching the reader.
 
-### Step 0 reader checkpoint
+### Historical Step 0 reader checkpoint before repair 1
 - Fresh cold reader passed round 1: workshop instructor, byte attribution, correct 48→52 after-state and open developer-tooling focus. No cold rewrite.
 - Draft and sealed panel packet prepared in sidecar checkpoint 05 before the independent panel.
 
-### Step 0 producer handoff checkpoint
+### Historical Step 0 producer handoff checkpoint before repair 1
 - Fresh panel: four objections, none a blocker to the bounded local money shot. Added required interactive verification and SDK byte range traceability; narrowed comparative claim to the tested fixture’s proposed diagnostic; no instructor evidence or measured savings, retained as a limitation. Framing passes recorded separately, not embedded in the brief.
 - Sidecar: P03 evidence/forge (outside the project tree; travel to quality/conformance reviewers as authorized evidence, never to blind scorers or architect as idea-ranking context). Digest receipts below. Producer returned the brief and literal kickoff; independent approval, conformance audit, and calendar fit remain with the lead. No scope expansion, no filing, no public Git remote/rename, no claims of execution or public eligibility.
 
@@ -89,7 +89,7 @@ cd4b53fac590cd23fcdfb1e93c85c2718d4ad96db170e2cbd8377c799194cbb1  references/web
 | forge/checkpoint-05.sha256 | 4b30458500de085943985dfa8e1a1a874cb40c5ed9d3a6d9f891a00d29dbc9a3 |
 | forge/checkpoint-06.sha256 | 0a9de237d0a04122fd5e4acaa0223c0ba1564b606786a0a87cf928d2b0cf05f8 |
 
-### Architect kickoff (ready for lead dispatch after required checks)
+### Current architect kickoff (hold until lead clears independent checks)
 
 ```text
 SESSION SETTINGS: tier top · effort xhigh, or high for a one-task plan-bug fix
@@ -103,7 +103,7 @@ Do not write product code. Your only deliverables are: an approved spec, executo
 documents, docs/superpowers/manifest.json, and the pre-filled docs/gates/submission-draft.md
 (build-time facts marked TBD-post-build).
 
-PROJECT: Shipwright shows Stellar workshop instructors which fields add bytes when they edit a sample, and separates data from encoding overhead.
+PROJECT: Shipwright shows Stellar workshop instructors how many bytes each field uses, separating its text from what the format adds.
 
 REPO: P03 / Shipwright, private local git main; use only the approved Step 0 git bundle supplied by the lead at dispatch and clone it into a fresh private working directory (no external URL or remote sync) — the project repo (canonical; sync it before reading anything)
 
@@ -121,14 +121,14 @@ omit the manifest only when the build has no deploy/key/fund tasks) and the
 orchestrator builds it. (For an external multi-account pool instead, stop at the manifest for a kernel.)
 ```
 
-### Independent quality approval and lead baton verification
+### Historical independent quality approval and lead baton verification (earlier brief only)
 - APPROVE (private idea only), 2026-12-21 20:56:54 UTC. Independent reviewer cloned original candidate `067e57b`, reran byte attribution and both judges’ arithmetic, verified framing and feasibility; interaction, adoption and public eligibility remain unverified. Sidecar `evidence/idea-quality.md` SHA-256 aa6db2ec7370a2db4e2fb775e54563d9420116ad4de699e6651138d2a469b1b5.
 - Lead cloned candidate, checked fsck, brief fields, returned architect block, real time target and SDK proof. Separate rerun verified 48→52 bytes and sibling [12,24). Independent conformance verdict remains pending, not presumed.
 - Calendar: roughly 7d23h to the event-pack deadline of 2026-12-29 20:00 UTC and over 2h39m of the project’s active cap remain. Two local features on a pre-probed SDK; no external-gate wait. Fits private run, not an event eligibility claim.
 - Transport: a cumulative patch replayed two documentary intermediate commits at phase03; final tree independently compared byte-for-byte by Git tree identity to the producer, unaffected. Later patches integrated from the prior accepted worker tip only. No remote writes, secrets or public gates.
 - Timing: episode began 20:36:34 UTC; at 20:56:54 UTC approval was in hand, elapsed 1220 s active to date. Awaiting independent final process audit inside the active episode.
 
-### Step 0 process repair 1 (in progress)
+### Step 0 process repair 1 · original audit and non-framing corrections
 - Independent audit of 2aabd22: DEVIATIONS, not PASS. First and second findings are documented in evidence/step0-audit.md. Original independent decks/scores remain frozen.
 - Full 26-card neutral divergence output was **reconstructed after the fact**, not delivered on time. Of the 26 original frozen rows, 22 survivor IDs are unaltered; four prior untallied OUTs were interleaved with new neutral IDs. Deterministic reconstruction, mappings and byte-by-byte filtered forward/reverse proofs: evidence/repair1/neutral-master-check.txt. No re-scoring.
 - Restored the literal static six-column tollgate row text and appended the two independent observation columns without performing forbidden capability probes.
@@ -136,5 +136,9 @@ orchestrator builds it. (For an external multi-account pool instead, stop at the
 
 ### Step 0 repair 1 · corrected comparison and probe checkpoint
 - 2026-12-21T21:02:11+00:00: Fresh comparator role included Stellar Lab Diff XDRs, which already highlights differing decoded JSON fields, as well as Lab's decoder and RFC 4506's static byte examples. Removed field-detection claims from new draft. The distinct proposal is per-field attribution of real encoding bytes: data, framing and alignment padding, with exclusive ranges reconciled to the stream.
-- Fresh independent head-to-head's narrow innovation verdict and the three rerun offline probes leave the precommitted 40/15/25/20 result unchanged. The prior audit verdict remains unclosed. New framing is staged, not canonical; cold read and independent panel must run fresh in that order. No architecture or final approval started from this checkpoint.
+- Fresh independent head-to-head's narrow innovation verdict and the three rerun offline probes leave the precommitted 40/15/25/20 result unchanged. The prior audit verdict remained unclosed at this checkpoint. The corrected draft was staged before the fresh cold read and panel; see the repair delivery below. No architecture or final approval started from that checkpoint.
 - Evidence sidecar: evidence/repair1/checkpoint-review-cold.sha256 (SHA-256 ace1dac2873c539ea7e06f2228e07bff8b2267acdd02c978409a9fcbd546aa08), including corrected comparison, producer reassessment, fresh stdout and sealed cold packet. Full draft/panel staged locally for use only after fresh cold reading.
+
+### Step 0 repair 1 · producer delivery
+- 2026-12-21T21:05:15+00:00: corrected brief replaces the earlier framing; only the current Architect kickoff above may be used after approvals. Fresh reader passed its first revised round; fresh panel reported four nonblocking objections, all addressed or recorded. Per-field accounting coexistence with Lab’s diff and the teaching-example novelty limit are explicit. Scope remains exactly three features, including a negative ownership test within the existing byte-check feature; the local UI and instructor preference remain unverified.
+- Evidence sidecar: evidence/repair1/checkpoint-final.sha256 (SHA-256 39f8c097f6d7be8e64e6757a218794e717084ee514fc1619a3ca333250d64efd); independent comparison and probes linked via the previous checkpoint, plus fresh reader/panel results, final producer dispositions, brief and corrected kickoff. No final approval, conformance pass, calendar refresh or further build stage claimed by the producer.

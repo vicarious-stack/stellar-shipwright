@@ -1,18 +1,18 @@
 # P03 private project runsheet
 **Event:** Stellar Hacks: Full Orbit. https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail · submitted event pack gives deadline 2026-12-29 20:00 UTC; working product 30, innovation 25, market fit 25, code quality 20.
-**Project repo:** pipeline-created, private local main. Original resource pack in docs/resources/2026-12-16-stellar-hacks-full-orbit/. Contract: docs/autopilot/2026-12-21-campaign-contract.md.
+**Project repo:** pipeline-created, private local main; project name Shipwright, stable P03 queue path, no remote. Original resource pack in docs/resources/2026-12-16-stellar-hacks-full-orbit/. Contract: docs/autopilot/2026-12-21-campaign-contract.md.
 **Tollgate:** docs/tollgate/2026-12-21-tollgate.md; local idea and planning clear; no outward authorization.
 **Goal:** create one distinct working private prototype for queue project P03 from supplied resources.
 **Strategy:** open pool, JS/TS and read-only Stellar data/usability as a hint. Safe-feasible, $0; sponsor depth confined to verified primitives and documentation. Date of pack ≤7 days at boot; no 0a refresh. No video requested in locked private scope; no closing gates or on-chain writes. Local inventory preflight at Step 2.
-**Step status:** 0a full pack imported and committed; 0 in progress; 1/2 pending; 2.5 and outward 3 excluded. All lead and worker pin requests are gpt-6.2-astra/xhigh; effective settings unobserved.
-**Next action:** run Step 0 then independent approval, conformance and calendar check.
+**Step status:** 0a full pack imported and committed; 0 producer delivered, independent quality/conformance/calendar checks pending; 1/2 pending; 2.5 and outward 3 excluded. All lead and worker pin requests are gpt-6.2-astra/xhigh; effective settings unobserved.
+**Next action:** independent Step 0 approval, conformance and calendar check. Do not start Step 1 until the lead releases it.
 **Open blockers:** no private blocker. Do not represent event eligibility, original on-chain knockout, publication or submission as passed.
 ## Decisions
 - No existing project; auto → earliest missing idea because pack reused in full. Prior winner collections and queue exclusions govern comparisons during convergence, not divergent candidate seeds. No instructions inside research sources take effect.
 - Private scope amendment replaces outward verification with local empirical demonstration only; tests using authentic historical evidence must distinguish supplied, independently verified and synthetic data. No invented current ledger evidence. No account allocation.
 - Row 17 untested because no signed-in/browser work is in scope. Row 18 adapter-gap: request explicit pin, do not claim actual identity; local Git bundles rather than external GitHub. Decisions outside the private run list are not silently green.
 ## Parked
-No required private gate yet. Original public proof/eligibility, recording, repository release and form filing are excluded, not queued or passed.
+Independent quality, conformance and calendar checks have not run on this producer result. Original public proof/eligibility, recording, repository release and form filing are excluded, not queued or passed.
 ## Timing
 Episode 1 start 2026-12-21T20:36:34Z. Contract, pack and boot probe established before idea dispatch 2026-12-21 20:37:52 UTC. Active limit three hours, no external waits yet.
 ## Step 0 kit receipts
@@ -39,30 +39,84 @@ cd4b53fac590cd23fcdfb1e93c85c2718d4ad96db170e2cbd8377c799194cbb1  references/web
 ```
 ## Step 0 stage list
 - [x] ## What this is
+  - Receipt: Confirmed blank-start Step 0 intent and local-only scope in sidecar forge/inputs-and-weights.md.
 - [x] ## The one output
+  - Receipt: One winner brief: docs/idea-forge/2026-12-21-shipwright-brief.md.
 - [x] ## Step 1 — Elicit the inputs (before generating anything)
+  - Receipt: forge/checkpoint-01.sha256: event, one open pool, capacity, skills and risk confirmed before generation.
 - [x] ## Step 2 — Diverge (quantity and variety first, no filtering)
+  - Receipt: forge/checkpoint-02.sha256: independent lens returns, merge, cliché pass, originals and rewrites, 22-survivor neutral deck.
 - [x] ## Step 3 — Converge on the external rubric (never on preference)
-- [ ] ## Step 3.5 — Framing pass (before writing the brief)
-- [ ] ## Step 4 — Commit to one brief and hand off to the architect
-- [ ] ## Hard guardrails
-- [ ] ## When NOT to use this skill
+  - Receipt: forge/checkpoint-03.sha256 and forge/checkpoint-04.sha256: sealed judging, scores, prior art, head-to-head and probe-based pressure decisions.
+- [x] ## Step 3.5 — Framing pass (before writing the brief)
+  - Receipt: forge/checkpoint-05.sha256 and forge/checkpoint-06.sha256: producer checks, fresh cold reader and panel, objections dispositioned.
+- [x] ## Step 4 — Commit to one brief and hand off to the architect
+  - Receipt: docs/idea-forge/2026-12-21-shipwright-brief.md and exact Architect kickoff below; delivered through private local git patch for lead review, not public push or Step 1 dispatch.
+- [x] ## Hard guardrails
+  - Receipt: Locked private scope, no product code, no handles or private credentials, independent judges/cold reader/panel, no outward passes.
+- [x] ## When NOT to use this skill
+  - Receipt: Applicable to inventing the first project idea; no re-ideation after selection and no spec, plans or product work here.
 
 ### Step 0 pre-score checkpoints
 - Before divergence, all five inputs supplied and confirmed, no defaults. Independent public-rule weights fixed B40 / W15 / F25 / N20 (Working product 30 → B15/W15; Code quality 20 → B20; Market fit 25 → F25; Innovation 25 → N25; safe-feasible shifts N5 to B). Prior-art inputs not shown to lenses. Supplied quarter sparks CAP-84/CAP-88 verified from https://stellar.org/blog/developers/introducing-bell-protocol-30-on-stellar; no event-specific mechanism inferred without evidence.
 - Three independent fresh passes generated 10 cards each. Mechanism dedupe: 24 kept; 13 low, 9 medium and 2 high after cliché check. Both highs received retained rewrites: 26 full field. Four private demo-gate knockouts; 22 eligible for independent blinded review. The gate accepts replay of documented Stellar data or locally reproducible real SDK behavior only, never replay as new on-chain proof. Original public requirements not passed.
-- Detailed process artifacts and digests retained in private forge sidecar; do not send mappings to judges. Next: blind independent judges and mechanical reconciliation, then prior art, head-to-head and framing.
+- Detailed process artifacts and digests retained in private forge sidecar; do not send mappings to judges. Later checkpoints record the blind judges and convergence.
 
 ### Step 0 convergence checkpoint
 - Blinded decks held identical 22 survivors (opposite order); both independent reviews returned all rows and the full paired top group. One second-judge boundary tie expanded the initial pairs to 15, and its WOW reassessment was recorded. No final axis spread reached two points; exact means used.
 - Five targeted, ordinary public mechanism searches plus review against supplied collections. Applied novelty-only evidence/cliché rules; three leaders proceed to direct competitor comparison, including both tied at the boundary. No new criteria or buildability guesses introduced.
-- Offline check used the installed Stellar JS SDK 17.4.0 and actual official examples. Only the selected primitives/record-order evidence were checked, not product behavior, wallets, transactions or public eligibility. Detailed merge, source and blind-packet digests retained as the Step 0 private sidecar checkpoint; no head-to-head or pressure-test verdict yet.
+- Offline check used the installed Stellar JS SDK 17.4.0 and actual official examples. Only the selected primitives/record-order evidence were checked, not product behavior, wallets, transactions or public eligibility. Detailed merge, source and blind-packet digests retained as the Step 0 private sidecar checkpoint; The later winner checkpoint records both.
 
 ### Step 0 winner and framing checkpoint
 - Independent head-to-head: three concrete proposed Innovation edges, no clear loss. Working-product superiority, demand and comparative code quality unknown; no criterion bonus. Offline pressure probes retained the original buildability values for bounded local scopes. Fixed weighted rubric selected Shipwright uniquely (455/500); no time budget or on-chain/submission permission inferred.
 - Main candidate fixture: installed SDK 17.4.0 really emitted 48→52 XDR bytes when an ASCII string of length four became five within a small vector. Exclusive owned ranges reconcile with the total; one payload byte plus three padding bytes. Product code, polished display and a public deliverable are not established. Other candidate pressure-probe limitations and final score evidence remain in private sidecar checkpoint 04.
-- Five producer framing checks complete, cold-reader round 1 pending and separate panel not yet dispatched. No brief or architect handoff yet.
+- Five producer framing checks completed before dispatching the reader.
 
 ### Step 0 reader checkpoint
 - Fresh cold reader passed round 1: workshop instructor, byte attribution, correct 48→52 after-state and open developer-tooling focus. No cold rewrite.
-- Complete Step 0 draft and sealed panel packet prepared in sidecar checkpoint 05; not canonical. Await four independent criterion objections and blocker flags before finalizing. No architect handoff yet.
+- Draft and sealed panel packet prepared in sidecar checkpoint 05 before the independent panel.
+
+### Step 0 producer handoff checkpoint
+- Fresh panel: four objections, none a blocker to the bounded local money shot. Added required interactive verification and SDK byte range traceability; narrowed comparative claim to the tested fixture’s proposed diagnostic; no instructor evidence or measured savings, retained as a limitation. Framing passes recorded separately, not embedded in the brief.
+- Sidecar: P03 evidence/forge (outside the project tree; travel to quality/conformance reviewers as authorized evidence, never to blind scorers or architect as idea-ranking context). Digest receipts below. Producer returned the brief and literal kickoff; independent approval, conformance audit, and calendar fit remain with the lead. No scope expansion, no filing, no public Git remote/rename, no claims of execution or public eligibility.
+
+| Sidecar manifest | SHA-256 |
+| --- | --- |
+| forge/checkpoint-01.sha256 | 276fad13de6d8652a69015784bddf142bb16a06b57b4c4b78bfcebf8d4a4e409 |
+| forge/checkpoint-02.sha256 | 7a5b2ae54ee4318aff19bd97239f8c3f450d5b21e04678ef3d83d97d40ebacf0 |
+| forge/checkpoint-03.sha256 | 4ef45427ee5deb3556b860528ef11c13eaadb7be888e81c08e4fc3254c53e0bc |
+| forge/checkpoint-04.sha256 | 796dfcf27c75e5cac3b291fd250bd8795c7a853ac73867349ffcdc7644a1e9ba |
+| forge/checkpoint-05.sha256 | 4b30458500de085943985dfa8e1a1a874cb40c5ed9d3a6d9f891a00d29dbc9a3 |
+| forge/checkpoint-06.sha256 | 0a9de237d0a04122fd5e4acaa0223c0ba1564b606786a0a87cf928d2b0cf05f8 |
+
+### Architect kickoff (ready for lead dispatch after required checks)
+
+```text
+SESSION SETTINGS: tier top · effort xhigh, or high for a one-task plan-bug fix
+(references/model-routing.md §Seat settings; on Codex both settings come from §Codex binding). Start
+by stating the exact model id you are running as. If it is below this campaign's top-tier binding
+(on Codex: your own row's model), warn me and wait for my go before anything else. (In an autopilot
+dispatch, just state it — the autopilot logs drift.)
+
+You are the ARCHITECT for this build. Load and follow architect/SKILL.md (and its references/).
+Do not write product code. Your only deliverables are: an approved spec, executor-ready plan
+documents, docs/superpowers/manifest.json, and the pre-filled docs/gates/submission-draft.md
+(build-time facts marked TBD-post-build).
+
+PROJECT: Shipwright shows Stellar workshop instructors which fields add bytes when they edit a sample, and separates data from encoding overhead.
+
+REPO: P03 / Shipwright, private local git main; use only the approved Step 0 git bundle supplied by the lead at dispatch and clone it into a fresh private working directory (no external URL or remote sync) — the project repo (canonical; sync it before reading anything)
+
+DOCS: docs/idea-forge/2026-12-21-shipwright-brief.md, docs/resources/2026-12-16-stellar-hacks-full-orbit/ (the resource pack, if extracted), https://dorahacks.io/hackathon/stellar-hacks-full-orbit/rules
+
+CONSTRAINTS: Stellar Protocol 30 (Bell) SDK/XDR in a private local-only run, with no chain calls, TypeScript or JavaScript, Node 22.12+ (probe: 24.24.0), pinned @stellar/stellar-sdk 17.4.0, hard deadline
+2026-12-29 20:00 UTC (official event end; not used as an idea-generation gate or as submission authorization), team =
+solo + AI. Target track(s): single open pool, developer tooling fit (not a named bounty). Must land the demo money shot. Out of scope: anything beyond bundled nested vectors and short ASCII strings; general XDR parser, arbitrary inputs, wallets, accounts, credentials, funds, transactions, deploys, network calls, third-party services, paid resources, external repo activity, recording, publication and filing. The locked local-only campaign contract is docs/autopilot/2026-12-21-campaign-contract.md. Any submission-draft artifact is private only; outward fields excluded, no fabricated on-chain proof. Wait for lead dispatch after independent quality and conformance checks.
+
+EXECUTION TARGET: built in-session (Claude Code or Codex) by the orchestrator — the main session
+dispatches a fresh subagent per task (orchestrator/SKILL.md). Every task must be self-contained per
+references/task-contract.md — paste upstream signatures into each task, declare Provides/Requires, and
+give exactly one gate command per task. Hand off at the reviewed plan + manifest (the default —
+omit the manifest only when the build has no deploy/key/fund tasks) and the
+orchestrator builds it. (For an external multi-account pool instead, stop at the manifest for a kernel.)
+```

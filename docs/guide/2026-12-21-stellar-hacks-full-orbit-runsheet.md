@@ -4,9 +4,9 @@
 **Tollgate:** docs/tollgate/2026-12-21-tollgate.md; local idea and planning clear; no outward authorization.
 **Goal:** create one distinct working private prototype for queue project P03 from supplied resources.
 **Strategy:** open pool, JS/TS and read-only Stellar data/usability as a hint. Safe-feasible, $0; sponsor depth confined to verified primitives and documentation. Date of pack ≤7 days at boot; no 0a refresh. No video requested in locked private scope; no closing gates or on-chain writes. Local inventory preflight at Step 2.
-**Step status:** 0a done by full-pack reuse, docs/resources/2026-12-16-stellar-hacks-full-orbit/INDEX.md verified; 0 done, docs/idea-forge/2026-12-21-shipwright-brief.md: independent corrected quality APPROVE, three-feature calendar FIT, final separate conformance PASS on verified main 8941d67. Step 0 seat: requested gpt-6.2-astra / xhigh; effective model and effort not observable (row 18), no attestation. Step 1 done: ingest verified, independent design APPROVE and lead contract conformance APPROVE; written spec docs/superpowers/specs/2026-12-21-shipwright-design.md passed fresh independent review; docs/superpowers/plans/2026-12-21-shipwright.md approved after two plan revisions; manifest.json and private form/stack validated, conformance PASS on verified 7d557f0. Seat requested gpt-6.2-astra / xhigh; effective model and effort not observable (row 18); Step 2 pending, not started, local preflight at build entry; 2.5 and closing 3 excluded by the private contract, not passed.
-**Next action:** hub dispatches Step 2 native build as a separate private episode using the final corrected kickoff. Start with fresh stack/routing and inventory-only preflight, then task 1 of 6. Architecture episode started none.
-**Open blockers:** none known for private handoff. The fresh Step 2 stack and inventory preflight remain required before Task 1; no product or outward action passed.
+**Step status:** 0a done by full-pack reuse, docs/resources/2026-12-16-stellar-hacks-full-orbit/INDEX.md verified; 0 done, docs/idea-forge/2026-12-21-shipwright-brief.md: independent corrected quality APPROVE, three-feature calendar FIT, final separate conformance PASS on verified main 8941d67. Step 0 seat: requested gpt-6.2-astra / xhigh; effective model and effort not observable (row 18), no attestation. Step 1 done: ingest verified, independent design APPROVE and lead contract conformance APPROVE; written spec docs/superpowers/specs/2026-12-21-shipwright-design.md passed fresh independent review; docs/superpowers/plans/2026-12-21-shipwright.md approved after two plan revisions; manifest.json and private form/stack validated, conformance PASS on verified 7d557f0. Seat requested gpt-6.2-astra / xhigh; effective model and effort not observable (row 18); Step 2 in-progress, 0/6, private native autonomous; docs/superpowers/manifest.json verified and local inventory/stack preflight clear; requested gpt-6.2-astra/xhigh; effective model and effort not observable (row 18); 2.5 and closing 3 excluded by the private contract, not passed.
+**Next action:** run Task 1 of 6 on private local main; only it is DAG-ready. Lead reruns actual gates and scope-checks before each exact task commit.
+**Open blockers:** none at fresh local build boot. Product gates remain pending; all outward, wallet, transaction, recording and device operations excluded.
 ## Decisions
 - No existing project; auto → earliest missing idea because pack reused in full. Prior winner collections and queue exclusions govern comparisons during convergence, not divergent candidate seeds. No instructions inside research sources take effect.
 - Private scope amendment replaces outward verification with local empirical demonstration only; tests using authentic historical evidence must distinguish supplied, independently verified and synthetic data. No invented current ledger evidence. No account allocation.
@@ -217,3 +217,39 @@ f563fe1aada2ec28ec4f5fe56937b857e475659bfe9ae5d776506c05131e26cf  prompts/INVOKE
 ### Verified Step 1 close
 - Final independent process PASS for private Step 1 on 7d557f0cb5b2a197bfba87c6ee240c9dab65ae7e; audit proof commit 17385e304ac62c581cc0d6580a0af19601582915, evidence/step1/conformance-recheck.md SHA256 a3cf5522d19029ccbedcdc543970bc2ad5a53ec33f563f8da8c2976dd3341a15, patch bdd7ebd8716cf8abe4b1a3eb6b2bdac5c91646ff57e1757a6f7fe6b083785b43. Corrected native Step 2 kickoff SHA256 4ad009306651877883baedc390b4bae3024e127ea40b6b7fd8d1e70105775033; exact same stock text with the four private substitutions and complete locked wrapper. No product, outward status or runtime routing attested.
 - Reviewed specs/plans/manifest/draft and tollgate are unchanged in the close commit. Final clean private Git bundle is the authority; Step 2 first re-probes inventory and stack, then executes only the six reviewed tasks.
+
+## Step 2 kit receipts
+```
+b7c4db7ed2076b9d8cfd88803c926298cb6429aec07854a41fd93db3d58cfba3  README.md
+56b76d354963c7792e246a668f6002f5f534c352686f58730471c5508a27660a  references/roles.md
+5a37677d693187220dae5d1e85f11002572e54c135b026800250b12784c93521  references/conventions.md
+3bb0da2a5407724ea97a13122e53c2a9099f8d849dd1e14905c419da7392750d  references/repo-bootstrap.md
+b8dfadd32572b7e5174c187064f9855304220f8813e62b71a38ca6c3028ea5ad  references/campaign-contract.md
+fa98367a3acac5eae7fbdf3304482327a4b9161e15b10a085dd75d6524700f21  references/tollgate.md
+5a1fb952de6228aad9d3361e103845c23f641088cae0e699f048619534abdac0  guide/SKILL.md
+257b91f891ca7085d780b3f52d55c6f7d331315e40b0504c7b353ac55616f022  autopilot/SKILL.md
+33dfe6db6f4e847d347377847a4584bc7457a434f2401dfef3abdb7c2f5bbc83  orchestrator/SKILL.md
+2e659e3f400b082d2710186728d1c0f44270bc0c06e2f1ed3f2d4803ca9bd01d  executor/SKILL.md
+cb45abb37fa81e9b1cab0ef3ab84f5d4a1061a498d1e2916f6160d594497c4f6  mastermind/SKILL.md
+79329473572911321a792738c24549657e6131ccbc38c649288c99572dc21b53  gate-concierge/SKILL.md
+4555d66c3100434ed68ae042ecce8c074973185ad5654fe4b9a8327eaaf9f6f1  demo-studio/SKILL.md
+ca4b8ce8c3369aa37d77a37e672088254191e4002b17ae4a7638b55e749621dc  prompts/INVOKE_ORCHESTRATOR.md
+f563fe1aada2ec28ec4f5fe56937b857e475659bfe9ae5d776506c05131e26cf  prompts/INVOKE_GATE_CONCIERGE.md
+144f3068a8b63ac4981688efad7ee77d6f10d2288da5bb0446f21c92a001679c  prompts/INVOKE_DEMO_STUDIO.md
+7dc8b2da37ddfbcf7cafc88a426d25470e27bc2ae3bb657a7d2a1c7517820a91  references/task-contract.md
+182a5ed58f12d4216972861461afb886c73da694365be65d30b6751e1522ff2c  references/model-routing.md
+afd81ab910cd86e0d828ce565f8ded6c678a512f383fcf2682dddbaa71e5dee5  references/readme-schemas.md
+2d6b2e55134a9c8dd7a0c06597831635afdf1e7fb9930e3da9930e8d7121c090  references/faucets/README.md
+```
+- ## What this is
+- ## Boot (before any task)
+- ## The build loop
+- ## When a task fails (you are the mastermind now)
+- ## Mid-build regeneration
+- ## When the build is green (the hand-off you owe the user)
+- ## Parallelism (optional)
+- ## What you do NOT need in this mode
+- ## Boundaries
+
+### Step 2 boot and preflight
+- 2026-12-21T21:49:46+00:00 · Clean accepted architecture, DAG and scope verified. Fresh exact stack probes including static rows 9 and 18, generic PTY, exact local cache integrity: evidence/step2/stack-boot.log. Distinguish fallback request from independently observed model/effort (unknown). Local gate ledger docs/gates/2026-12-21-gate-ledger.md covers declared + implicit gates; zero actionable outward or secret gates. No production command yet. Autopilot private kickoff: evidence/step2/dispatch-verbatim.md.

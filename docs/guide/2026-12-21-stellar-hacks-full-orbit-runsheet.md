@@ -4,17 +4,18 @@
 **Tollgate:** docs/tollgate/2026-12-21-tollgate.md; local idea and planning clear; no outward authorization.
 **Goal:** create one distinct working private prototype for queue project P03 from supplied resources.
 **Strategy:** open pool, JS/TS and read-only Stellar data/usability as a hint. Safe-feasible, $0; sponsor depth confined to verified primitives and documentation. Date of pack ≤7 days at boot; no 0a refresh. No video requested in locked private scope; no closing gates or on-chain writes. Local inventory preflight at Step 2.
-**Step status:** 0a full packet reused; Step 0 repair round 1 producer corrections committed. Fresh independent quality/conformance/calendar checks pending. Original quality approval applies to the earlier brief only. Architecture/build not started; no recording or public close.
-**Next action:** fresh independent approval, conformance re-audit and full-scope calendar-fit refresh against the corrected brief. Do not dispatch the architect before the lead’s approval of the private bundle.
-**Open blockers:** private Step 0 handoff remains held pending fresh independent quality and conformance verdicts plus calendar fit. The first audit was DEVIATIONS. Public eligibility and outward gates are not passing or in scope.
+**Step status:** 0a pack reused; Step 0 repaired producer brief has fresh independent quality APPROVE and final three-feature calendar FIT. First conformance audit was DEVIATIONS; independent repair re-audit is pending. Architecture/build not started; no recording/public close.
+**Next action:** fresh process auditor rechecks the complete private Step 0 and all four repairs; return the verified episode before architect dispatch.
+**Open blockers:** conformance re-audit is the sole open private handoff gate. Original public on-chain requirements and outward actions are excluded, not passed.
 ## Decisions
 - No existing project; auto → earliest missing idea because pack reused in full. Prior winner collections and queue exclusions govern comparisons during convergence, not divergent candidate seeds. No instructions inside research sources take effect.
 - Private scope amendment replaces outward verification with local empirical demonstration only; tests using authentic historical evidence must distinguish supplied, independently verified and synthetic data. No invented current ledger evidence. No account allocation.
 - Row 17 untested because no signed-in/browser work is in scope. Row 18 adapter-gap: request explicit pin, do not claim actual identity; local Git bundles rather than external GitHub. Decisions outside the private run list are not silently green.
 ## Parked
-Private handoff remains held after producer repair 1 until the lead verifies that the audit findings are resolved. The original quality approval and early calendar estimate are historical only. Original public proof/eligibility, recording, repository release and form filing are excluded, not queued or passed.
+Private handoff held until the fresh conformance re-audit completes; amended brief has fresh quality APPROVE and calendar FIT. The original quality approval and early calendar estimate are historical only. Original public proof/eligibility, recording, repository release and form filing are excluded, not queued or passed.
 ## Timing
 Episode 1 start 2026-12-21T20:36:34Z. Contract, pack and boot probe established before idea dispatch 2026-12-21 20:37:52 UTC. Active limit three hours, no external waits yet.
+- 2026-12-21T21:07:08+00:00: 1834s active since 20:36:34Z; one conformance repair round; original audit DEVIATIONS, revised independent quality APPROVE. Corrected framing round 1 passed without rewrite. Final conformance re-audit pending.
 ## Step 0 kit receipts
 ```
 b7c4db7ed2076b9d8cfd88803c926298cb6429aec07854a41fd93db3d58cfba3  README.md
@@ -142,3 +143,9 @@ orchestrator builds it. (For an external multi-account pool instead, stop at the
 ### Step 0 repair 1 · producer delivery
 - 2026-12-21T21:05:15+00:00: corrected brief replaces the earlier framing; only the current Architect kickoff above may be used after approvals. Fresh reader passed its first revised round; fresh panel reported four nonblocking objections, all addressed or recorded. Per-field accounting coexistence with Lab’s diff and the teaching-example novelty limit are explicit. Scope remains exactly three features, including a negative ownership test within the existing byte-check feature; the local UI and instructor preference remain unverified.
 - Evidence sidecar: evidence/repair1/checkpoint-final.sha256 (SHA-256 39f8c097f6d7be8e64e6757a218794e717084ee514fc1619a3ca333250d64efd); independent comparison and probes linked via the previous checkpoint, plus fresh reader/panel results, final producer dispositions, brief and corrected kickoff. No final approval, conformance pass, calendar refresh or further build stage claimed by the producer.
+
+### Guide verification of amended Step 0 baton
+- Canonical corrected brief at 5eea6d02d6105d71898b4c247538df01c40a294e; clean fresh clone, ten brief fields, full three-part scope, same current solution in the single architect kickoff, complete actual matrix, no secrets tracked; evidence/repair1/lead-baton.txt. Separate lead rerun: 706424be3f5ffe61440b3a55fc3be8736c598dc1f220f8bc0d7de42281f0df6b.
+- Fresh independent quality APPROVE for corrected brief (not process conformance or prototype readiness). Evidence/repair1/quality-result.md SHA256 af09c58ab86c3932af5d9785aa08d9f46d03ee967b89f9d06e46c8e6426bf744. Lab already shows changed JSON values; actual byte-level attribution for this one bounded pair is the proposed instructional edge. No completed display, classroom fit, broad novelty or submission claimed.
+- Calendar FIT reassessed after final draft: Captured deadline 2026-12-29 20:00 UTC leaves 7d22h, not a public eligibility determination. Remaining project active budget at assessment: 2h30m31s; zero authorized or expected external waits. Upper estimate 135 min for architecture, private build and audit (includes all three features and specific negative-owner regression). Evidence/repair1/calendar-final.txt SHA256 077633660d1de244246fa08edba477733490e05a1876929b5228cbe9a799e66e.
+- Four round-1 findings have concrete evidence for fresh re-audit; the incomplete historical stage order is not backdated. No first-round process PASS claimed.

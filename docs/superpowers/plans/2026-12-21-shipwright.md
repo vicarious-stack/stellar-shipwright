@@ -591,8 +591,13 @@ Layout: `package.json` / `package-lock.json` pin the runtime dependency; `script
         }, 76);
       }
       ```
-- [ ] **Step 2: Append the bounded real PTY exercise and negative static renderer** (2–5 min). Append to `test/terminal.test.mjs`. Before any Enter, require 300 ms without extra stdout, including no already buffered partial or full frame. The two negative controls exercise the same gate against immediate and delayed preprinting; the actual demo runs only its normal entry point. Stdout is held only through assertions, never persisted or reported as a transcript.
+- [ ] **Step 2: Append the bounded real PTY exercise and negative static renderer** (2–5 min). Append to `test/terminal.test.mjs`. Before any Enter, require 300 ms without extra stdout, including no already buffered partial or full frame. Use a separate matched no-Enter run of the same normal entry point for the full 300 ms quiet + 4000 ms response + 350 ms scheduling margin from the completed before frame. This is an extra test control, not an additional demo action. Keep the immediate and delayed preprint controls, and test the same matched helper with both a one-second timer-only fixture and an input-driven fixture. Stdout is held only through assertions, never persisted or reported as a transcript.
       ```js
+      const QUIET_MS = 300;
+      const RESPONSE_MS = 4000;
+      const SCHEDULING_MARGIN_MS = 350;
+      const NO_ENTER_MS = QUIET_MS + RESPONSE_MS + SCHEDULING_MARGIN_MS;
+
       function bounded(promise, label, ms) {
         let timer;
         const timeout = new Promise((_, reject) => {
@@ -623,7 +628,7 @@ Layout: `package.json` / `package-lock.json` pin the runtime dependency; `script
         function frame(after) {
           const marker = '\n' + prompt(after) + '\n';
           return new Promise((resolve, reject) => {
-            const last = performance.now() + 4000;
+            const last = performance.now() + RESPONSE_MS;
             const timer = setInterval(() => {
               const plain = out.replace(/\r\n/g, '\n');
               const at = plain.indexOf(marker);
@@ -639,17 +644,17 @@ Layout: `package.json` / `package-lock.json` pin the runtime dependency; `script
           });
         }
 
-        function stillWaiting() {
-          if (out.length !== 0) throw new Error('unsolicited stdout before Enter');
-          if (failure || closed) throw failure || new Error('child exited before Enter');
+        function stillWaiting(phase = 'before Enter') {
+          if (out.length !== 0) throw new Error('unsolicited stdout ' + phase);
+          if (failure || closed) throw failure || new Error('child exited ' + phase);
         }
 
-        async function waitForQuiet() {
-          const until = performance.now() + 300;
-          stillWaiting();
+        async function waitForQuiet(duration = QUIET_MS, phase = 'before Enter') {
+          const until = performance.now() + duration;
+          stillWaiting(phase);
           while (performance.now() < until) {
             await new Promise((resolve) => setTimeout(resolve, 10));
-            stillWaiting();
+            stillWaiting(phase);
           }
         }
 
@@ -705,17 +710,49 @@ Layout: `package.json` / `package-lock.json` pin the runtime dependency; `script
         }
       });
 
-      test('ordinary TTY entry shows both verified states after exactly one Enter', async () => {
-        const pty = openPty('node src/cli.mjs');
+      async function proveInputSwitch(command, inspectFrame) {
+        // Matched control: normal start, same first frame, no Enter at all.
+        const control = openPty(command);
         try {
-          checkFrame(await pty.frame(false), false);
-          await pty.waitForQuiet();
-          pty.enter();
-          checkFrame(await pty.frame(true), true);
-          await pty.finish();
+          inspectFrame(await control.frame(false), false);
+          await control.waitForQuiet(NO_ENTER_MS, 'during no-Enter control');
+          await control.finish();
         } finally {
-          await pty.clean();
+          await control.clean();
         }
+
+        // Positive trial: fresh instance of the same command, exactly one Enter.
+        const trial = openPty(command);
+        try {
+          inspectFrame(await trial.frame(false), false);
+          await trial.waitForQuiet();
+          trial.enter();
+          inspectFrame(await trial.frame(true), true);
+          await trial.finish();
+        } finally {
+          await trial.clean();
+        }
+      }
+
+      const markerFrame = (after) => 'generic ' + (after ? 'after' : 'before') + '\n' + prompt(after);
+      const inspectMarker = (frame, after) => assert.equal(frame, markerFrame(after));
+      const nodeProbe = (code) => "node -e '" + code + "'";
+      const writeMarker = (after) => 'process.stdout.write(' + JSON.stringify(markerFrame(after) + '\n') + ')';
+
+      test('matched control rejects a one-second timer that would pass the short guard', async () => {
+        const command = nodeProbe(writeMarker(false) + ';setTimeout(()=>' + writeMarker(true) +
+          ',1000);process.stdin.resume()');
+        await assert.rejects(proveInputSwitch(command, inspectMarker), /unsolicited stdout during no-Enter control/);
+      });
+
+      test('matched control accepts a generic input-driven child', async () => {
+        const command = nodeProbe('const r=require("node:readline").createInterface({input:process.stdin,terminal:false});' +
+          writeMarker(false) + ';r.on("line",line=>{if(line==="")' + writeMarker(true) + '})');
+        await proveInputSwitch(command, inspectMarker);
+      });
+
+      test('ordinary TTY entry shows both verified states after exactly one Enter', async () => {
+        await proveInputSwitch('node src/cli.mjs', checkFrame);
       });
       ```
 - [ ] **Step 3: Confirm the normal entry point is not present** (2–5 min).

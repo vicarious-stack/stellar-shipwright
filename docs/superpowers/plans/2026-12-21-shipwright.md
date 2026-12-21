@@ -247,6 +247,10 @@ Layout: `package.json` / `package-lock.json` pin the runtime dependency; `script
         overlap[2].end = 13;
         assert.throws(() => verifyOwnership(state, n, overlap), /overlap at offset 12/);
 
+        const malformed = copy();
+        malformed[0].start = '0';
+        assert.throws(() => verifyOwnership(state, n, malformed), /invalid row syntax at index 0/);
+
         const wrong = copy();
         wrong[2].end = 11;
         wrong[3].start = 11;
@@ -258,6 +262,12 @@ Layout: `package.json` / `package-lock.json` pin the runtime dependency; `script
           r[0] === reference.owners[i][0] && r[1] === reference.owners[i][1] ? [] : [i]), [11]);
         assert.throws(() => verifyOwnership(state, n, wrong), (err) =>
           err.message === state + ' ownership [11,12): expected $ count; observed $[0] tag');
+
+        const split = copy();
+        const [part] = split.splice(2, 1, { ...split[2], end: 10 }, { ...split[2], start: 10 });
+        assert.equal(part.end, 12);
+        assert.deepEqual(snapshot(split, n), reference);
+        assert.throws(() => verifyOwnership(state, n, split), /interval\/category mismatch \$ count at offset 8/);
 
         const roleOnly = copy();
         roleOnly[2].role = 'tag';
@@ -300,22 +310,34 @@ Layout: `package.json` / `package-lock.json` pin the runtime dependency; `script
         const actualAt = Array(size).fill(null);
         const expectedAt = Array(size).fill(null);
         for (const r of expected) expectedAt.fill(r, r.start, r.end);
-        for (const r of rows) {
-          if (!Number.isInteger(r.start) || !Number.isInteger(r.end) ||
-              r.start < 0 || r.end > size || r.start >= r.end)
+        for (const [index, r] of rows.entries()) {
+          if (!r || typeof r !== 'object' || typeof r.owner !== 'string' || !r.owner ||
+              typeof r.role !== 'string' || !r.role ||
+              !['framing', 'data', 'padding'].includes(r.kind) ||
+              !Number.isInteger(r.start) || !Number.isInteger(r.end))
+            throw new Error(state + ' invalid row syntax at index ' + index);
+          if (r.start < 0 || r.end > size || r.start >= r.end)
             throw new Error(state + ' out-of-bounds or empty ' + r.owner + ' [' + r.start + ',' + r.end + ')');
           for (let i = r.start; i < r.end; i++) {
             if (actualAt[i]) throw new Error(state + ' overlap at offset ' + i + ' (' + r.owner + ')');
             actualAt[i] = r;
           }
         }
+        // Coverage first. A shortened row must not hide a later missing byte.
+        for (let i = 0; i < size; i++) {
+          if (!actualAt[i]) throw new Error(state + ' gap at offset ' + i + ' (' + expectedAt[i].owner + ')');
+        }
+        // Owner and role for the whole stream before comparing exact row shapes.
         for (let i = 0; i < size; i++) {
           const found = actualAt[i];
           const want = expectedAt[i];
-          if (!found) throw new Error(state + ' gap at offset ' + i + ' (' + want.owner + ')');
           if (want.owner !== found.owner || want.role !== found.role)
             throw new Error(state + ' ownership [' + i + ',' + (i + 1) + '): expected ' +
               want.owner + ' ' + want.role + '; observed ' + found.owner + ' ' + found.role);
+        }
+        for (let i = 0; i < size; i++) {
+          const found = actualAt[i];
+          const want = expectedAt[i];
           if (want.kind !== found.kind || want.start !== found.start || want.end !== found.end)
             throw new Error(state + ' interval/category mismatch ' + want.owner + ' ' + want.role +
               ' at offset ' + i);
@@ -569,7 +591,7 @@ Layout: `package.json` / `package-lock.json` pin the runtime dependency; `script
         }, 76);
       }
       ```
-- [ ] **Step 2: Append the bounded real PTY exercise** (2–5 min). Append to `test/terminal.test.mjs`. This does not print or persist a transcript: stdout is held only until assertions run. Run from the repo root; no substitutes for the child process or its actual terminal input.
+- [ ] **Step 2: Append the bounded real PTY exercise and negative static renderer** (2–5 min). Append to `test/terminal.test.mjs`. Before any Enter, require 300 ms without extra stdout, including no already buffered partial or full frame. The two negative controls exercise the same gate against immediate and delayed preprinting; the actual demo runs only its normal entry point. Stdout is held only through assertions, never persisted or reported as a transcript.
       ```js
       function bounded(promise, label, ms) {
         let timer;
@@ -579,10 +601,10 @@ Layout: `package.json` / `package-lock.json` pin the runtime dependency; `script
         return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
       }
 
-      test('ordinary TTY entry shows both verified states after exactly one Enter', async () => {
+      function openPty(command) {
         const child = spawn('script', [
           '--quiet', '--echo', 'never', '--return', '--flush', '--command',
-          'test -t 0 && test -t 1 && exec node src/cli.mjs', '/dev/null'
+          'test -t 0 && test -t 1 && exec ' + command, '/dev/null'
         ], { stdio: ['pipe', 'pipe', 'pipe'] });
         let out = '';
         let stderr = '';
@@ -598,10 +620,10 @@ Layout: `package.json` / `package-lock.json` pin the runtime dependency; `script
           resolve({ code, signal });
         }));
 
-        async function frame(after) {
+        function frame(after) {
           const marker = '\n' + prompt(after) + '\n';
           return new Promise((resolve, reject) => {
-            const last = Date.now() + 4000;
+            const last = performance.now() + 4000;
             const timer = setInterval(() => {
               const plain = out.replace(/\r\n/g, '\n');
               const at = plain.indexOf(marker);
@@ -609,7 +631,7 @@ Layout: `package.json` / `package-lock.json` pin the runtime dependency; `script
                 clearInterval(timer);
                 out = plain.slice(at + marker.length);
                 resolve(plain.slice(0, at + marker.length - 1));
-              } else if (failure || closed || Date.now() > last || out.length > 8192) {
+              } else if (failure || closed || performance.now() > last || out.length > 8192) {
                 clearInterval(timer);
                 reject(failure || new Error('missing complete ' + (after ? 'after' : 'before') + ' frame'));
               }
@@ -617,29 +639,82 @@ Layout: `package.json` / `package-lock.json` pin the runtime dependency; `script
           });
         }
 
-        try {
-          checkFrame(await frame(false), false);
+        function stillWaiting() {
+          if (out.length !== 0) throw new Error('unsolicited stdout before Enter');
+          if (failure || closed) throw failure || new Error('child exited before Enter');
+        }
+
+        async function waitForQuiet() {
+          const until = performance.now() + 300;
+          stillWaiting();
+          while (performance.now() < until) {
+            await new Promise((resolve) => setTimeout(resolve, 10));
+            stillWaiting();
+          }
+        }
+
+        function enter() {
+          stillWaiting();
           child.stdin.write('\n');
-          checkFrame(await frame(true), true);
+        }
+
+        async function finish() {
           child.stdin.write('\x04');
           assert.deepEqual(await bounded(exit, 'EOF exit', 4000), { code: 0, signal: null });
           assert.equal(stderr, '');
           assert.equal(out, '', 'unexpected additional frame or output');
           assert.equal(failure, undefined);
-        } finally {
-          if (!closed) {
+        }
+
+        async function clean() {
+          if (closed) return;
+          if (child.stdin.writable) child.stdin.write('\x04');
+          try {
+            await bounded(exit, 'PTY EOF cleanup', 500);
+            return;
+          } catch {
             child.kill('SIGTERM');
-            try {
-              await bounded(exit, 'PTY cleanup', 1000);
-            } catch (error) {
-              child.kill('SIGKILL');
-              child.stdin.destroy();
-              child.stdout.destroy();
-              child.stderr.destroy();
-              await bounded(exit, 'PTY forced cleanup', 1000);
-              throw error;
-            }
           }
+          try {
+            await bounded(exit, 'PTY terminate cleanup', 2500);
+          } catch {
+            child.kill('SIGKILL');
+            child.stdin.destroy();
+            child.stdout.destroy();
+            child.stderr.destroy();
+            await bounded(exit, 'PTY forced cleanup', 1000);
+          }
+        }
+
+        return { frame, waitForQuiet, enter, finish, clean };
+      }
+
+      for (const lag of [0, 50]) test('preprinted second frame is rejected (delay ' + lag + ' ms)', async () => {
+        const first = 'static before\n' + prompt(false) + '\n';
+        const second = 'static after\n' + prompt(true) + '\n';
+        const code = lag === 0
+          ? 'process.stdout.write(' + JSON.stringify(first + second) + ');process.stdin.resume()'
+          : 'process.stdout.write(' + JSON.stringify(first) + ');setTimeout(()=>process.stdout.write(' +
+            JSON.stringify(second) + '),' + lag + ');process.stdin.resume()';
+        const pty = openPty("node -e '" + code + "'");
+        try {
+          await pty.frame(false);
+          await assert.rejects(pty.waitForQuiet(), /unsolicited stdout before Enter/);
+        } finally {
+          await pty.clean();
+        }
+      });
+
+      test('ordinary TTY entry shows both verified states after exactly one Enter', async () => {
+        const pty = openPty('node src/cli.mjs');
+        try {
+          checkFrame(await pty.frame(false), false);
+          await pty.waitForQuiet();
+          pty.enter();
+          checkFrame(await pty.frame(true), true);
+          await pty.finish();
+        } finally {
+          await pty.clean();
         }
       });
       ```
@@ -695,7 +770,7 @@ Layout: `package.json` / `package-lock.json` pin the runtime dependency; `script
 **Requires:** `sh scripts/restore-sdk.sh -> installed SDK 17.4.0`, `node src/cli.mjs -> interactive terminal demo`, `node --test -> full local verification`
 
 - [ ] **Step 1: Confirm the old README fails the exact schema check** (2–5 min). Upstream contracts: `sh scripts/restore-sdk.sh -> installed SDK 17.4.0`, `node src/cli.mjs -> interactive terminal demo`, `node --test -> full local verification`. Use **R3-cli-tool v1 + event-overlay**. The supplied event.md submission requirement 3 names the exact **How to run** heading. The resolved headings in order are `# Shipwright`, `## Demo`, `## What it does`, `## Quickstart`, `## Built at Stellar Hacks: Full Orbit`, `## Install`, `## Usage`, `## Commands / API reference`, `## How it works`, `## How to run`, `## License`. Stamp line 1 exactly `<!-- readme-schema: R3-cli-tool v1 + event-overlay -->`. Omit optional Roadmap and every outward or recorded asset; this private build has no deferred asset.
-      Run: `node -e 'const a=require("node:assert/strict");const l=require("node:fs").readFileSync("README.md","utf8").split(/\r?\n/);const w=["# Shipwright","## Demo","## What it does","## Quickstart","## Built at Stellar Hacks: Full Orbit","## Install","## Usage","## Commands / API reference","## How it works","## How to run","## License"];const f=String.fromCharCode(96).repeat(3);let inFence=false;const got=l.filter(s=>{if(s.startsWith(f)){inFence=!inFence;return false}return !inFence&&/^#{1,2} /.test(s)});a.equal(inFence,false);a.equal(l[0],"<!-- readme-schema: R3-cli-tool v1 + event-overlay -->");a.deepEqual(got,w);console.log("PASS")'`
+      Run: `node -e 'const a=require("node:assert/strict");const l=require("node:fs").readFileSync("README.md","utf8").split(/\r?\n/);const w=["# Shipwright","## Demo","## What it does","## Quickstart","## Built at Stellar Hacks: Full Orbit","## Install","## Usage","## Commands / API reference","## How it works","## How to run","## License"];const f=String.fromCharCode(96).repeat(3);let inFence=false;const got=l.filter(s=>{if(s.startsWith(f)){inFence=!inFence;return false}return !inFence&&/^#{1,2} /.test(s)});a.equal(inFence,false);a.equal(l[0],"<!-- readme-schema: R3-cli-tool v1 + event-overlay -->");a.deepEqual(got,w);const how=l.slice(l.indexOf("## How to run")+1,l.indexOf("## License")).join("\n");for(const text of ["sh scripts/restore-sdk.sh && node src/cli.mjs","toolchain/npm-cache","SHIPWRIGHT_NPM_CACHE=","No other environment variables or secrets are needed."])a.ok(how.includes(text),"How to run missing: "+text);console.log("PASS")'`
       Expected: FAIL — the bootstrap README lacks the mandatory schema stamp.
 - [ ] **Step 2: Replace the bootstrap README** (2–5 min). Write the entire `README.md` as follows. The private prototype is not an event entry; do not add addresses, publication links, a license grant or an adoption claim.
       ````markdown
@@ -717,8 +792,7 @@ Layout: `package.json` / `package-lock.json` pin the runtime dependency; `script
       From the private repo root, with Node 22.12 or later and the supplied local cache available:
 
       ```sh
-      sh scripts/restore-sdk.sh
-      node src/cli.mjs
+      sh scripts/restore-sdk.sh && node src/cli.mjs
       ```
 
       Use a monospace terminal at least 80 columns by 24 lines. Press Enter once to switch dock to docks. Ctrl-D exits.
@@ -747,14 +821,26 @@ Layout: `package.json` / `package-lock.json` pin the runtime dependency; `script
 
       ## How to run
 
-      After the offline restore, use `node src/cli.mjs` as the single demo start command. For a machine check run `node --test` after the same restore; the replay sends one Enter to the actual running program and verifies both complete frames without recording.
+      Use Node 22.12 or later and npm. From the private repo root, restore SDK 17.4.0 offline from the supplied populated `toolchain/npm-cache`, then start the demo:
+
+      ```sh
+      sh scripts/restore-sdk.sh && node src/cli.mjs
+      ```
+
+      The start command is `node src/cli.mjs`. Setup uses the supplied cache by default; if the same cache is in `../npm-cache` next to this repo, point the setup command at it:
+
+      ```sh
+      SHIPWRIGHT_NPM_CACHE="$PWD/../npm-cache" sh scripts/restore-sdk.sh && node src/cli.mjs
+      ```
+
+      `SHIPWRIGHT_NPM_CACHE` is optional and names a local directory containing the supplied npm cache; it is used only for setup. No other environment variables or secrets are needed. The restore cannot fetch replacements. With the SDK installed, `node --test` uses a real private terminal and sends one Enter to verify both frames without recording.
 
       ## License
 
       This is a private local prototype; this README grants no public license. Third-party dependencies remain under their own licenses.
       ````
-- [ ] **Step 3: Run the literal fence-aware schema gate** (2–5 min).
-      Run: `node -e 'const a=require("node:assert/strict");const l=require("node:fs").readFileSync("README.md","utf8").split(/\r?\n/);const w=["# Shipwright","## Demo","## What it does","## Quickstart","## Built at Stellar Hacks: Full Orbit","## Install","## Usage","## Commands / API reference","## How it works","## How to run","## License"];const f=String.fromCharCode(96).repeat(3);let inFence=false;const got=l.filter(s=>{if(s.startsWith(f)){inFence=!inFence;return false}return !inFence&&/^#{1,2} /.test(s)});a.equal(inFence,false);a.equal(l[0],"<!-- readme-schema: R3-cli-tool v1 + event-overlay -->");a.deepEqual(got,w);console.log("PASS")'`
+- [ ] **Step 3: Run the fence-aware schema and required run-path gate** (2–5 min).
+      Run: `node -e 'const a=require("node:assert/strict");const l=require("node:fs").readFileSync("README.md","utf8").split(/\r?\n/);const w=["# Shipwright","## Demo","## What it does","## Quickstart","## Built at Stellar Hacks: Full Orbit","## Install","## Usage","## Commands / API reference","## How it works","## How to run","## License"];const f=String.fromCharCode(96).repeat(3);let inFence=false;const got=l.filter(s=>{if(s.startsWith(f)){inFence=!inFence;return false}return !inFence&&/^#{1,2} /.test(s)});a.equal(inFence,false);a.equal(l[0],"<!-- readme-schema: R3-cli-tool v1 + event-overlay -->");a.deepEqual(got,w);const how=l.slice(l.indexOf("## How to run")+1,l.indexOf("## License")).join("\n");for(const text of ["sh scripts/restore-sdk.sh && node src/cli.mjs","toolchain/npm-cache","SHIPWRIGHT_NPM_CACHE=","No other environment variables or secrets are needed."])a.ok(how.includes(text),"How to run missing: "+text);console.log("PASS")'`
       Expected: PASS
 - [ ] **Step 4: Commit (orchestrator-performed, no worker git commands)**.
       The orchestrator re-runs the gate, scope-checks and commits only `README.md`.

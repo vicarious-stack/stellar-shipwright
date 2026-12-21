@@ -42,7 +42,7 @@ cd4b53fac590cd23fcdfb1e93c85c2718d4ad96db170e2cbd8377c799194cbb1  references/web
 - [x] ## The one output
 - [x] ## Step 1 — Elicit the inputs (before generating anything)
 - [x] ## Step 2 — Diverge (quantity and variety first, no filtering)
-- [ ] ## Step 3 — Converge on the external rubric (never on preference)
+- [x] ## Step 3 — Converge on the external rubric (never on preference)
 - [ ] ## Step 3.5 — Framing pass (before writing the brief)
 - [ ] ## Step 4 — Commit to one brief and hand off to the architect
 - [ ] ## Hard guardrails
@@ -57,3 +57,8 @@ cd4b53fac590cd23fcdfb1e93c85c2718d4ad96db170e2cbd8377c799194cbb1  references/web
 - Blinded decks held identical 22 survivors (opposite order); both independent reviews returned all rows and the full paired top group. One second-judge boundary tie expanded the initial pairs to 15, and its WOW reassessment was recorded. No final axis spread reached two points; exact means used.
 - Five targeted, ordinary public mechanism searches plus review against supplied collections. Applied novelty-only evidence/cliché rules; three leaders proceed to direct competitor comparison, including both tied at the boundary. No new criteria or buildability guesses introduced.
 - Offline check used the installed Stellar JS SDK 17.4.0 and actual official examples. Only the selected primitives/record-order evidence were checked, not product behavior, wallets, transactions or public eligibility. Detailed merge, source and blind-packet digests retained as the Step 0 private sidecar checkpoint; no head-to-head or pressure-test verdict yet.
+
+### Step 0 winner and framing checkpoint
+- Independent head-to-head: three concrete proposed Innovation edges, no clear loss. Working-product superiority, demand and comparative code quality unknown; no criterion bonus. Offline pressure probes retained the original buildability values for bounded local scopes. Fixed weighted rubric selected Shipwright uniquely (455/500); no time budget or on-chain/submission permission inferred.
+- Main candidate fixture: installed SDK 17.4.0 really emitted 48→52 XDR bytes when an ASCII string of length four became five within a small vector. Exclusive owned ranges reconcile with the total; one payload byte plus three padding bytes. Product code, polished display and a public deliverable are not established. Other candidate pressure-probe limitations and final score evidence remain in private sidecar checkpoint 04.
+- Five producer framing checks complete, cold-reader round 1 pending and separate panel not yet dispatched. No brief or architect handoff yet.

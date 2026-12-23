@@ -6,6 +6,8 @@ Change `["deck", ["dock"]]` to `["deck", ["docks"]]` and the encoded value grows
 
 **For:** Stellar workshop instructors explaining XDR, and Soroban developers who want to know why a stored value is larger than its contents. This is a hackathon demo; no workshop has used it yet.
 
+[Watch the demo video](https://github.com/vicarious-stack/stellar-shipwright/releases/tag/demo-walkthrough) (1:54, captioned MP4).
+
 ## How to run
 
 Needs Node.js 22.12 or later and npm. Tested on Windows and Linux.

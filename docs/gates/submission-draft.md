@@ -9,7 +9,7 @@ Ready to paste. The entrant signs in to DoraHacks, fills the form and presses Su
 | Event and track | Stellar Hacks: Full Orbit, open pool (developer tooling) |
 | Repository | https://github.com/vicarious-stack/stellar-shipwright |
 | Stack | Stellar JavaScript SDK 17.4.0, Soroban Rust SDK 30.0.0, Stellar RPC, Node terminal app |
-| Demo video | None (optional under the event rules) |
+| Demo video | [Captioned demo video](https://github.com/vicarious-stack/stellar-shipwright/releases/tag/demo-walkthrough) |
 | Live link | None; runs locally with `npm ci && npm start` |
 | Team | Solo entrant with AI assistance. Confirm profile details when filing. |
 

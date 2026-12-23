@@ -54,6 +54,8 @@ function checkFrame(frame, after) {
   }, 76);
 }
 
+// These replay a real terminal through util-linux `script`; cli.test.mjs covers other platforms.
+const skip = process.platform !== 'linux' && 'PTY replay needs Linux util-linux script';
 const QUIET_MS = 300;
 const RESPONSE_MS = 4000;
 const SCHEDULING_MARGIN_MS = 350;
@@ -155,7 +157,7 @@ function openPty(command) {
   return { frame, waitForQuiet, enter, finish, clean };
 }
 
-for (const lag of [0, 50]) test('preprinted second frame is rejected (delay ' + lag + ' ms)', async () => {
+for (const lag of [0, 50]) test('preprinted second frame is rejected (delay ' + lag + ' ms)', { skip }, async () => {
   const first = 'static before\n' + prompt(false) + '\n';
   const second = 'static after\n' + prompt(true) + '\n';
   const code = lag === 0
@@ -200,18 +202,18 @@ const inspectMarker = (frame, after) => assert.equal(frame, markerFrame(after));
 const nodeProbe = (code) => "node -e '" + code + "'";
 const writeMarker = (after) => 'process.stdout.write(' + JSON.stringify(markerFrame(after) + '\n') + ')';
 
-test('matched control rejects a one-second timer that would pass the short guard', async () => {
+test('matched control rejects a one-second timer that would pass the short guard', { skip }, async () => {
   const command = nodeProbe(writeMarker(false) + ';setTimeout(()=>' + writeMarker(true) +
     ',1000);process.stdin.resume()');
   await assert.rejects(proveInputSwitch(command, inspectMarker), /unsolicited stdout during no-Enter control/);
 });
 
-test('matched control accepts a generic input-driven child', async () => {
+test('matched control accepts a generic input-driven child', { skip }, async () => {
   const command = nodeProbe('const r=require("node:readline").createInterface({input:process.stdin,terminal:false});' +
     writeMarker(false) + ';r.on("line",line=>{if(line==="")' + writeMarker(true) + '})');
   await proveInputSwitch(command, inspectMarker);
 });
 
-test('ordinary TTY entry shows both verified states after exactly one Enter', async () => {
+test('ordinary TTY entry shows both verified states after exactly one Enter', { skip }, async () => {
   await proveInputSwitch('node src/cli.mjs', checkFrame);
 });

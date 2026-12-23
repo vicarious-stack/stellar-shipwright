@@ -11,7 +11,7 @@ function panel(title, width, body) {
   ];
 }
 
-export function renderFrame(model) {
+export function renderFrame(model, source = 'SDK') {
   const { bytes, state, rows, boxes } = model;
   const after = state === 'docks';
   const span = (box) => (box.end - box.start) + ' B inclusive ' + interval(box.start, box.end);
@@ -47,7 +47,7 @@ export function renderFrame(model) {
   const root = panel('root vector | ' + span(boxes[0]), 76, [...owned('$').map(fmt), ...sibling, ...inner]);
   const added = after ? edit[3].end - edit[3].start + 1 : 0;
   return [
-    'Shipwright | SDK: ' + bytes.length + ' bytes' + (after ? ' (+' + added + ')' : ''),
+    'Shipwright | ' + source + ': ' + bytes.length + ' bytes' + (after ? ' (+' + added + ')' : ''),
     ...root,
     'Press Enter: ' + (after ? 'docks -> dock' : 'dock -> docks'),
     ''

@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 const read = (file) => JSON.parse(readFileSync(new URL('../' + file, import.meta.url), 'utf8'));
-test('private project and its lock bind the installed offline SDK', async () => {
+test('project and lock file pin the Stellar SDK version', async () => {
   const pkg = read('package.json');
   const lock = read('package-lock.json');
   assert.equal(pkg.name, 'shipwright');

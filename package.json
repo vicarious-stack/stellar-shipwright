@@ -2,7 +2,14 @@
   "name": "shipwright",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "start": "node src/cli.mjs",
+    "testnet": "node src/cli.mjs testnet",
+    "test": "node --test",
+    "verify:testnet": "node scripts/verify-testnet-proof.mjs"
+  },
   "dependencies": { "@stellar/stellar-sdk": "17.4.0" }
 }

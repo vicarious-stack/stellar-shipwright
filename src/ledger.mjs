@@ -1,4 +1,5 @@
 import { encodeFixture } from './fixtures.mjs';
+import { walk } from './walk.mjs';
 
 const row = (owner, role, kind, start, end) => ({ owner, role, kind, start, end });
 
@@ -58,61 +59,10 @@ export function verifyOwnership(state, size, rows) {
   }
 }
 
-export function inspectFixture(state) {
-  const bytes = encodeFixture(state);
-  const rows = [];
-  const boxes = [];
-  let offset = 0;
-
-  function mismatch(owner, start, end, message) {
-    throw new Error(state + ' ' + owner + ' [' + start + ',' + end + '): ' + message);
-  }
-  function range(owner, role, kind, width) {
-    const start = offset;
-    const end = start + width;
-    if (end > bytes.length) mismatch(owner, start, end, 'truncated ' + role);
-    rows.push(row(owner, role, kind, start, end));
-    offset = end;
-    return bytes.subarray(start, end);
-  }
-  function word(owner, role, required) {
-    const start = offset;
-    const value = range(owner, role, 'framing', 4).readUInt32BE(0);
-    if (value !== required) mismatch(owner, start, offset, role + ' ' + value + '; expected ' + required);
-    return value;
-  }
-  function vector(owner, count) {
-    word(owner, 'tag', 16);
-    word(owner, 'present', 1);
-    word(owner, 'count', count);
-  }
-  function boxed(owner, decode) {
-    const box = { owner, start: offset, end: offset };
-    boxes.push(box);
-    decode();
-    box.end = offset;
-  }
-  function string(owner, expected) {
-    word(owner, 'tag', 14);
-    const length = word(owner, 'len', Buffer.byteLength(expected, 'ascii'));
-    const start = offset;
-    if (!range(owner, 'text', 'data', length).equals(Buffer.from(expected, 'ascii')))
-      mismatch(owner, start, offset, 'payload mismatch');
-    const pad = (4 - length % 4) % 4;
-    const padStart = offset;
-    if (pad && range(owner, 'pad', 'padding', pad).some((byte) => byte !== 0))
-      mismatch(owner, padStart, offset, 'nonzero padding');
-  }
-
-  boxed('$', () => {
-    vector('$', 2);
-    boxed('$[0]', () => string('$[0]', 'deck'));
-    boxed('$[1]', () => {
-      vector('$[1]', 1);
-      boxed('$[1][0]', () => string('$[1][0]', state));
-    });
-  });
-  if (offset !== bytes.length) mismatch('$', offset, bytes.length, 'unconsumed SDK bytes');
+/** Box one of the two teaching values. `bytes` may come from the SDK (default) or from the ledger. */
+export function inspectFixture(state, bytes = encodeFixture(state)) {
+  if (!bytes.equals(encodeFixture(state))) throw new Error(state + ' bytes differ from the SDK encoding');
+  const { rows, boxes } = walk(bytes);
   verifyOwnership(state, bytes.length, rows);
   return { state, bytes, rows, boxes };
 }

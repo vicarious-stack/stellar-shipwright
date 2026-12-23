@@ -1,64 +1,90 @@
-<!-- readme-schema: R3-cli-tool v1 + event-overlay -->
 # Shipwright
 
-See which Stellar encoding bytes change when a workshop example gains one letter.
+See where every byte of a Soroban value goes, and why one extra letter can cost four bytes.
 
-## Demo
+Change `["deck", ["dock"]]` to `["deck", ["docks"]]` and the encoded value grows from 48 to 52 bytes: one new byte of text and three bytes of padding. Shipwright boxes each nested field and accounts for every byte as **framing**, **data** or **padding**, with no gaps and no overlaps.
 
-The two bundled teaching states are 48 bytes (dock) and 52 bytes (docks). In the running demo, one Enter adds the visible s at [48,49) and three zero pad bytes at [49,52). The sibling deck stays unchanged at [12,24). The private local test exercises the actual terminal process.
-
-## What it does
-
-When a workshop example gains one letter, the encoded value can grow by more than one byte. Shipwright puts the nested fields in boxes and labels their payload, framing and padding ranges. It uses two fixed Stellar SDK fixtures so instructors can rehearse that explanation without setting up an account or contacting a chain.
-
-## Quickstart
-
-From the private repo root, with Node 22.12 or later and the supplied local cache available:
-
-```sh
-sh scripts/restore-sdk.sh && node src/cli.mjs
-```
-
-Use a monospace terminal at least 80 columns by 24 lines. Press Enter once to switch dock to docks. Ctrl-D exits.
-
-## Built at Stellar Hacks: Full Orbit
-
-Built as a private solo + AI prototype for the Stellar Hacks: Full Orbit brief: developer tooling in the single open pool, not a separate bounty. The work here is the local sample encoder, field ledger, terminal demo and repeatable checks. This is not a public event submission or on-chain verification.
-
-## Install
-
-Use Node 22.12 or later and npm with the supplied populated private npm cache. The restore strictly installs the locked SDK 17.4.0, with lifecycle scripts, audit and funding checks disabled, without a registry request. On the prepared computer the restore script uses the supplied `toolchain/npm-cache`. If the cache was relocated, set `SHIPWRIGHT_NPM_CACHE` to its local directory before invoking the restore. A clone with an empty cache is not an offline install source. No environment variables are needed by the demo.
-
-## Usage
-
-Start the demo, read the 48-byte screen and press Enter. The next frame shows 52 bytes, with NEW DATA and NEW PADDING inside the edited box. The earlier four-byte length word changes value, but is still framing. Press Enter again to return or Ctrl-D to quit.
-
-## Commands / API reference
-
-- `sh scripts/restore-sdk.sh`: restore the locked dependency from the supplied private cache.
-- `node src/cli.mjs`: run the normal terminal demo.
-- `node --test`: verify both SDK streams, the overlap/gap/wrong-owner controls and the live terminal interaction. The automated replay additionally needs Linux util-linux `script` with PTY support.
-
-## How it works
-
-The local Stellar SDK encodes the two nested values. Shipwright walks only that known shape and assigns each byte to one half-open range, [start,end), labeled by owner and role. Box widths are visual; inclusive box sizes include their descendants but do not add to the total again. Local encoding is not a ledger or deployment observation.
+**For:** Stellar workshop instructors explaining XDR, and Soroban developers who want to know why a stored value is larger than its contents. This is a hackathon demo; no workshop has used it yet.
 
 ## How to run
 
-Use Node 22.12 or later and npm. From the private repo root, restore SDK 17.4.0 offline from the supplied populated `toolchain/npm-cache`, then start the demo:
+Needs Node.js 22.12 or later and npm. Works on Windows, macOS and Linux.
 
 ```sh
-sh scripts/restore-sdk.sh && node src/cli.mjs
+npm ci
+npm start
 ```
 
-The start command is `node src/cli.mjs`. Setup uses the supplied cache by default; if the same cache is in `../npm-cache` next to this repo, point the setup command at it:
+A 48-byte screen appears. Press **Enter** to switch to `docks` (52 bytes), Enter again to switch back, **Ctrl+C** to quit. Use a terminal at least 80 columns wide. No secrets and no environment variables; this command needs no network.
+
+Run the same demo with the bytes read from Stellar Testnet:
 
 ```sh
-SHIPWRIGHT_NPM_CACHE="$PWD/../npm-cache" sh scripts/restore-sdk.sh && node src/cli.mjs
+npm run testnet
 ```
 
-`SHIPWRIGHT_NPM_CACHE` is optional and names a local directory containing the supplied npm cache; it is used only for setup. No other environment variables or secrets are needed. The restore cannot fetch replacements. With the SDK installed, `node --test` uses a real private terminal and sends one Enter to verify both frames without recording.
+### Inspect your own values
+
+```sh
+echo '["deck",{"seats":[1,2]}]' | node src/cli.mjs value
+```
+
+```sh
+echo AAAAEAAAAAEAAAACAAAADgAAAARkZWNrAAAAEAAAAAEAAAABAAAADgAAAARkb2Nr | node src/cli.mjs xdr
+```
+
+```sh
+node src/cli.mjs testnet CCKXXXJE5YSDW4VIRIIUDPTKK6V7PPKDPUQIEJMGNYJWHBXE6GY2ZZNR docks
+```
+
+`value` encodes JSON with the Stellar SDK's `nativeToScVal`. `xdr` takes any base64 `ScVal`, for example from the Stellar CLI or Lab. `testnet <contract> <symbol> [persistent|temporary]` reads the value stored under a symbol key in any Testnet contract.
+
+## Stellar Testnet proof
+
+A small contract ([source](contracts/testnet-proof/src/lib.rs)) stores the two teaching values in persistent storage. It has a constructor and no other functions.
+
+| Item | Value |
+| --- | --- |
+| Contract | [`CCKXXXJE5YSDW4VIRIIUDPTKK6V7PPKDPUQIEJMGNYJWHBXE6GY2ZZNR`](https://lab.stellar.org/r/testnet/contract/CCKXXXJE5YSDW4VIRIIUDPTKK6V7PPKDPUQIEJMGNYJWHBXE6GY2ZZNR) |
+| Deploy transaction | [`6b2b57ba110583a5f30927b5295abb982970982b0e3520089927454d8344a8bf`](https://stellar.expert/explorer/testnet/tx/6b2b57ba110583a5f30927b5295abb982970982b0e3520089927454d8344a8bf) |
+| Wasm upload | [`f8c8be4e9dbbca0e056bb91f31b01231a4fa3d95c502a94c188813898be32fda`](https://stellar.expert/explorer/testnet/tx/f8c8be4e9dbbca0e056bb91f31b01231a4fa3d95c502a94c188813898be32fda) |
+| Deployer (project burner) | [`GBCZTFRHHAUWDLOVQY27BAMAMAHVVHAN4K6YEQ4UC7C6EFOHKUJTTVRP`](https://stellar.expert/explorer/testnet/account/GBCZTFRHHAUWDLOVQY27BAMAMAHVVHAN4K6YEQ4UC7C6EFOHKUJTTVRP) |
+
+```sh
+npm run verify:testnet
+```
+
+The command checks the burner's signature on the deploy transaction, recomputes the contract ID from it, compares the deployed Wasm with the recorded hash, and reads both entries to confirm they are byte for byte what the SDK encodes. `npm run verify:testnet -- --offline` checks the committed record in [`testnet/deployment.json`](testnet/deployment.json) without a network. The entries' lifetime was extended to about ledger 8,400,000. A Testnet reset removes them; the offline check and `npm start` still work.
+
+## How it works
+
+| File | What it does |
+| --- | --- |
+| [`src/walk.mjs`](src/walk.mjs) | Walks any `ScVal`'s bytes into half-open ranges `[start,end)`, each labelled by owner, role and kind. |
+| [`src/ledger.mjs`](src/ledger.mjs) | Checks the two teaching values against a hand-written reference, so a byte given to the neighbouring field fails even when the totals are right. |
+| [`src/frame.mjs`](src/frame.mjs), [`src/table.mjs`](src/table.mjs) | Nested boxes for the demo; a byte table for everything else. |
+| [`src/testnet.mjs`](src/testnet.mjs) | Read-only Stellar RPC calls. |
+
+Stack: `@stellar/stellar-sdk` 17.4.0, plain JavaScript modules, Node's built-in test runner, and `soroban-sdk` 30.0.0 for the contract.
+
+```sh
+npm test
+```
+
+On Linux this also replays the demo in a real terminal through util-linux `script`; elsewhere those five tests are skipped and the piped CLI tests cover the switch. The contract test is `cargo test` in `contracts/testnet-proof`.
+
+## Limits
+
+- Sizes are those of the value's XDR only. The ledger entry also holds the contract ID, key and lifetime data, and Shipwright does not estimate fees.
+- The boxed demo covers exactly the two teaching values. Other values get the table view.
+- Contract instance entries are not supported. Only symbol keys can be read from a contract.
+- `value` uses the SDK's default types (text becomes `string`, whole numbers `u64` or `i64`). For exact types, pass XDR.
+- Read-only. No wallet, signing or mainnet support in the app.
+
+## Build record
+
+Built during Stellar Hacks: Full Orbit by a solo entrant with AI assistance. `docs/` holds the planning and gate records; the older ones describe the first stage, which was private and offline only.
 
 ## License
 
-This is a private local prototype; this README grants no public license. Third-party dependencies remain under their own licenses.
+[MIT](LICENSE)

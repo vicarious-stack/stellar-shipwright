@@ -18,3 +18,17 @@ Result: zero actionable external or secret gates. No blocked action and no appro
 
 ## Local evidence close (not concierge closing)
 2026-12-21T21:59:04+00:00: all six exact private builds verified, fifteen tests succeeded from complete clean main and a new portable archive extraction; true one-Enter local demo, matched no-input control and preserved-arithmetic ownership mutant verified. evidence/step2/task-proofs.json and transfer/full-final-clone.log, transfer/final-transfer-replay.log. No external action was added or implied.
+
+## Public release pass · 2026-12-23
+
+The owner authorized, for this repository: one new Testnet-only burner key funded by Friendbot and used to deploy to Testnet; making the repository public after it passes tests and a secret scan; adding an MIT license. This section supersedes the earlier rows above for those three items only. Mainnet, real funds, KYC, DoraHacks sign-in, form filling and Submit remain not authorized.
+
+| Gate | Tool | Status |
+| --- | --- | --- |
+| Create the Testnet burner | Stellar CLI 30.0.1, OS secure store, alias `full-orbit-shipwright` | Done. `GBCZTFRHHAUWDLOVQY27BAMAMAHVVHAN4K6YEQ4UC7C6EFOHKUJTTVRP` |
+| Fund it | Friendbot via the Stellar CLI | Done |
+| Deploy the proof contract | Stellar CLI `contract build`, `contract deploy` | Done. `CCKXXXJE5YSDW4VIRIIUDPTKK6V7PPKDPUQIEJMGNYJWHBXE6GY2ZZNR`, deploy `6b2b57ba110583a5f30927b5295abb982970982b0e3520089927454d8344a8bf`, ledger 6403214 |
+| Extend entry lifetimes | Stellar CLI `contract extend` for instance, code and both entries | Done. Live until about ledger 8403216 |
+| Secret and personal-data scan of the full history | Pattern search over `git log --all -p` | Done. No keys, tokens or personal data; authors are placeholder `.invalid` addresses and a tool name |
+| Publish the repository | GitHub CLI | Recorded in the next row once verified |
+| DoraHacks form and Submit | Owner | Not done; held by the owner |

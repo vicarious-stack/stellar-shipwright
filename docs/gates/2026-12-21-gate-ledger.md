@@ -30,5 +30,5 @@ The owner authorized, for this repository: one new Testnet-only burner key funde
 | Deploy the proof contract | Stellar CLI `contract build`, `contract deploy` | Done. `CCKXXXJE5YSDW4VIRIIUDPTKK6V7PPKDPUQIEJMGNYJWHBXE6GY2ZZNR`, deploy `6b2b57ba110583a5f30927b5295abb982970982b0e3520089927454d8344a8bf`, ledger 6403214 |
 | Extend entry lifetimes | Stellar CLI `contract extend` for instance, code and both entries | Done. Live until about ledger 8403216 |
 | Secret and personal-data scan of the full history | Pattern search over `git log --all -p` | Done. No keys, tokens or personal data; authors are placeholder `.invalid` addresses and a tool name |
-| Publish the repository | GitHub CLI | Recorded in the next row once verified |
+| Publish the repository | GitHub CLI | Pending. Tests, CI and history scan passed; the visibility change waits for the owner, so anonymous access is not yet verified |
 | DoraHacks form and Submit | Owner | Not done; held by the owner |

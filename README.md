@@ -8,7 +8,7 @@ Change `["deck", ["dock"]]` to `["deck", ["docks"]]` and the encoded value grows
 
 ## How to run
 
-Needs Node.js 22.12 or later and npm. Works on Windows, macOS and Linux.
+Needs Node.js 22.12 or later and npm. Tested on Windows and Linux.
 
 ```sh
 npm ci
